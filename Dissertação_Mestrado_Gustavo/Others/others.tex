@@ -1,0 +1,70 @@
+%%%
+\ifpdf
+	\graphicspath{{./Figures/PNG/}}
+	\DeclareGraphicsExtensions{.png}
+\else
+	\graphicspath{{./Figures/}}
+	\DeclareGraphicsExtensions{.eps}
+\fi
+%%%
+\definecolor{grey}{rgb}{0.8,0.8,0.8} 
+\newcommand{\corb}[1]{\textcolor{blue}{#1}}
+\newcommand{\corr}[1]{\textcolor{red}{#1}}
+\newcommand{\corg}[1]{\textcolor{green}{#1}}
+%%%
+\newtheoremstyle{note}% <name>
+{3pt}% <Space above>
+{3pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\itshape}% <Theorem head font>
+{:}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+%%%
+\DeclareMathAlphabet\mathbfcal{OMS}{cmsy}{b}{n}
+%\newcommand{\mat}[1]{\mbox{\boldmath{$#1$}}}
+\DeclareOldFontCommand{\bf}{\normalfont\bfseries}{\mathbf}
+\DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
+%%%
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+%%%
+\makeatletter% \tiny: 6/7
+\newcommand{\mm}{\@setfontsize\miniscule{5.5}{6.5}}
+\makeatother
+%%%
+%\newcommand{\M}{{\Large x}}
+%\newcommand{\Atv}[1]{\multicolumn{1}{|l|}{Task \##1}}
+%\newcommand{\diag}{\mathop{\mathrm{{\bf diag}}}}
+%\newcommand{\card}{\mathop{\mathrm{card}}}
+%\newcommand{\Tr}{\mathop{\mathrm{Tr}}}
+%\newcommand{\Largura}{15cm}
+%\newcommand{\Larguraa}{14cm}
+%\renewcommand{\a}{a}
+%\renewcommand{\b}{b}
+%\newcommand{\HS}{\mathop{\text{{\tiny hs}}}}
+%\renewcommand{\th}{\mathop{^{th}}}
+%\newcommand{\Zdiag}{\mathop{\mathrm{\mathcal{Z}}}}
+%\newcommand{\Eq}{\mathop{\mathrm{Eq}}}
+%%%
+\newcommand{\figStr}{figure}
+\newcommand{\FigStr}{Figure}
+\newcommand{\FigsStr}{Figures}
+\newcommand{\tabStr}{table}
+\newcommand{\TabStr}{Table}
+%%%
+\theoremstyle{note}
+\newtheorem{defn}{Definition}
+\newtheorem{corollary}{\textbf{Corollary}}
+\newtheorem{lemma}{\textbf{Lemma}}
+\newtheorem{proposition}{\textbf{Proposition}}
+\renewcommand{\proofname}{Proof}
+%%%
+\hyphenation{through-put band-width ti-me--fre-quen-cy}
+%%%
+\DeclareMathOperator*{\argmax}{arg\,max}
+\setlength{\parindent}{1.3cm}
+\setlength\afterchapskip{12pt}
+\sloppy  %% This command prevents any text from exceeding the text margin.
+%%%
+\renewcommand{\thealgocf}{\#\arabic{algocf}}

@@ -1,0 +1,505 @@
+\chapter{HERMITIAN SYMMETRIC ORTHOGONAL CHIRP-DIVISION MULTIPLEXING}\label{cap:HS-OCDM}
+Originally conceived for wireless communications, the baseband signal representation for the \ac{OCDM} technique is inherently complex-valued. On the other hand, in wireline communications, the baseband signal representation must be real-valued, which may impose an \ac{HS} constraint on its frequency-domain representation. In the \ac{OFDM} technique, this requirement is satisfied thanks to the properties of the \ac{DFT}, which allows the subcarrier symbols to be arranged such that a real-valued discrete-time sequence is obtained. Conversely, in the \ac{OCDM} technique, where data symbols are mapped through the \ac{DFnT} onto orthogonal subchirps, no analogous property ensuring the \ac{HS} has yet been established. In an attempt to overcome this limitation, the authors in~\cite{Dib2020} proposed, among other techniques, the Type-IV \ac{OCDM} technique, which employs a real-valued \ac{DFnT} to produce chirps with a linear frequency sweep that meet the real-valued constraint required for baseband transmission. Despite this refinement, a careful inspection of the Type-IV \ac{OCDM} technique reveals that its performance remains inferior to that of optimized multichirp waveform designs. In this sense, the main contributions of this chapter are summarized as follows:
+\begin{itemize}
+    \item The analysis of the time-frequency structure of the chirps associated with the Type-IV \ac{DFnT} kernel, which identifies an intrinsic constraint: The orthogonal chirps in the conventional Type-IV \ac{OCDM} technique do not fully occupy the symbol block duration, potentially causing performance degradation. 
+    \item The proposal of a modified \ac{DFnT} kernel that not only enables the generation of real-valued sequences but also ensures full occupation of both the available spectrum and the symbol block duration. This modification is achieved by applying \ac{HS} to the discrete-frequency representation of a block of samples originally defined in the discrete-Fresnel domain. Therefore, the introduction of this modified \ac{DFnT} matrix results in the \ac{HS-OCDM} technique.
+\end{itemize}
+
+This chapter is organized as follows: Section~\ref{sec:3const} analyzes the time-domain limitation of the Type-IV \ac{OCDM} technique and introduces a modification that enables full-period signal occupation; Section~\ref{sec:3real} mathematically derives the chirp real sequence in the time domain; Section~\ref{sec:3hs_prt} explores Hermitian symmetry to implement the \ac{OCDM} technique for baseband data communication, and Section~\ref{sec:3conseq} discusses some properties and consequences of the proposed formulation.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{CHIRP SEQUENCES AND THEIR GROUP DELAY} \label{sec:3const}
+This section investigates the spectral properties of discrete-time chirp sequences, starting with the derivation of the complex-valued \ac{DFnT} kernel and the evaluation of its time-frequency localization. By using the group delay and the stationary-phase principle as core analytical tools, the discussion establishes a direct correspondence between spectral components and their dominant time instants. This framework allows for an assessment of the coverage provided by different chirp kernels, culminating in the derivation of a full-range sequence that ensures full occupancy of the symbol block duration for real-valued signals.
+
+
+% This section investigates the spectral properties of discrete-time chirp sequences. The discussion commences with the derivation of the kernel associated with the \ac{DFnT}. Subsequently, the group delay of the phase function is examined as a metric to evaluate the time-frequency localization of these sequences. This analysis culminates in the derivation of a full-range symmetric chirp sequence, establishing the conditions necessary for a correct mapping in the Fresnel domain.
+
+% To perform this analysis, the investigation relies on the validity of the stationary-phase approximation for chirp signals~\cite{Flandrin2001}. This principle establishes a direct correspondence between spectral components and their dominant time instants, effectively making the group delay a reciprocal mapping of the signal’s instantaneous frequency~\cite{Cohen2000}. Consequently, analyzing the group delay in the frequency domain provides a rigorous method to determine the temporal localization of the signal. Relying on this theoretical basis, the following subsections examine the coverage of the standard, modified, and corrected \ac{DFnT} kernels.
+
+% This section investigates the time-spread of a chirp signal based on the concept of group delay. Although group delay is traditionally defined in the context of linear time-invariant systems, it can also be applied directly to signals, as discussed in~\cite{Cohen2000, Flandrin2001}. In this signal-centric interpretation, temporal dispersion can be inferred from the spectral structure of the signal itself. To formalize this interpretation, the analysis relies on the validity of the stationary-phase approximation of chirp signals~\cite{Flandrin2001}, which establishes a direct correspondence between spectral components and their dominant time instants. Under this principle, group delay becomes a reciprocal mapping of the signal’s instantaneous frequency~\cite{Cohen2000}. Consequently, analyzing the group delay provides a means of determining the temporal localization of the signal. Relying on this theoretical basis, the following subsections examine the complex-valued and real-valued \ac{DFnT} sequences.
+
+%-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\subsection{\textbf{Complex-valued DFnT}}
+ Let the complex exponential chirp signal be represented by 
+ \begin{equation} \label{eq:000}
+     g(t)=\e^{-\im \frac{\uppi}{4}}\e^{\im \uppi \alpha t^2},
+ \end{equation}
+ in which $-\infty < t < \infty$ and $\alpha \in \mathbb{R}$ denotes the chirp rate\footnote{The chirp rate defines the rate of change of the signal's instantaneous frequency over time.}. An ideal low-pass filter processes this signal, $h_{\text{LP}}(t)$, with a cut-off frequency equal to $\Upomega_T/2$, in which $\Upomega_T=2\uppi/T$, and $T$ is the sampling period. Then filtering $g(t)$ with $h_{\text{LP}}(t)$ results in
+\begin{align} \label{eq001}
+    g_{\text{a}}(t)&=g(t)\star h_{\text{LP}}(t) \nonumber \\
+          %&=\int_{-\infty}^{\infty} g(\tau)h_{LP}(t-\tau)d\tau  \nonumber \\
+          &=\int_{-\infty}^{\infty} g(\tau)\frac{1}{T}\text{sinc}\left( \frac{\Upomega_T}{2}(t-\tau)\right)d\tau,
+\end{align}
+wherein $\star$ denotes the linear convolution operation, $\text{sinc}(\cdot)$ is the sinc function defined as $\text{sinc}(a) = \sin{(\uppi a)}/\uppi a$ , and $h_{\text{LP}}(t)=(1/T)\text{sinc}\left( (\Upomega_T/2)t\right)$. As $g_{\text{a}}(t)$ is band-limited, the chirp sequence\footnote{The term chirp sequence here refers to the base sequence associated with the \ac{DFnT}, characterized by a quadratic phase profile whose samples generate all other chirp-based sequences through modulation or index shifts.} (\textit{i.e.}, a modified Zadoff-Chu sequence~\cite{Ouyang2015, Zadoff}) can be obtained as follows:
+\begin{align} \label{eq02}
+    g[n]&=g_{\text{a}}(t)|_{t=nT,n=0,\cdots,N-1} \nonumber \\
+         &\approx \int_{0}^{(N-1)T} g(\tau)\frac{1}{T}\text{sinc}\left( \frac{\Upomega_T}{2}(t-\tau)\right)d\tau|_{t=nT} \nonumber \\
+          &\approx \sum_{l=0}^{N-1} g(lT)\frac{1}{T}\text{sinc}\left( \frac{\Upomega_T}{2}(nT-lT)\right)T \nonumber \\
+          &= \e^{-\im \frac{\uppi}{4}}\sum_{l=0}^{N-1} \e^{\im \uppi \alpha T^2l^2}\frac{1}{T}\text{sinc}\left( \frac{\Upomega_T}{2}(nT-lT)\right)T \nonumber \\
+          %&= \e^{-\im \frac{\uppi}{4}}\sum_{l=0}^{N-1} \e^{\im \uppi \alpha T^2l^2}\text{sinc}\left(\uppi(n-l)\right)  \nonumber \\
+          %&= \e^{-\im \frac{\uppi}{4}}\e^{\im \uppi \alpha T^2n^2} ,\quad 0\leq n\leq N-1\nonumber\\
+          &=\e^{-\im \frac{\uppi}{4}}\e^{\im \frac{\uppi}{N} n^2} ,\quad 0\leq n\leq N-1,
+\end{align}
+in which $N\in \mathbb{N}_*|N \equiv 0 \pmod{2}$, whereas $\alpha=1$ and $T^2= 1/N$ are chosen to comply with the \ac{DFnT}—see Appendix~\ref{App_dfnt} for further details. 
+
+Applying the normalized $N$-length \ac{DFT} in \eqref{eq02} results in
+\begin{align}\label{eq002}
+    G[k] & = \frac{1}{\sqrt{N}} \sum\limits_{n=0}^{N-1} g[n] \e^{-\im\frac{2\uppi}{N}kn} \nonumber \\ \displaybreak
+    %
+    & = \frac{1}{\sqrt{N}} \sum\limits_{n=0}^{N-1} \e^{-\im \frac{\uppi}{4}} \e^{\im\frac{\uppi}{N} n^2} \e^{-\im\frac{2\uppi}{N}kn} \nonumber \\
+    %
+    & = \frac{\e^{-\im \frac{\uppi}{4}}}{\sqrt{N}} \e^{-\im\frac{\uppi}{N} k^2} \sum\limits_{n=0}^{N-1} \e^{\im\frac{\uppi}{N} (n-k)^2} \nonumber \\
+    %
+    & = \e^{-\im\frac{\uppi}{N} k^2}, \quad 0 \leq k \leq N-1,
+\end{align}
+since $\sum\limits_{n=0}^{N-1} \exp(-\im(\uppi/N)(n-k)^2)$ is a quadratic Gauss sum that equals $\sqrt{N}\exp(-\im\uppi/4)$ for even $N$~\cite{Lang1986}. Now, note that $G[k]$ represents the frequency-domain samples of the chirp sequence used in the \ac{OCDM} technique for passband data communication~\cite{Ouyang2016}. Consequently, its phase function is expressed as 
+\begin{align}
+     \uppsi[k] &= \angle G[k] \\ \nonumber
+     &= -  \frac{\uppi}{N} k^2,\quad 0\leq k\leq N-1.  
+\end{align}
+Now, using the three-point central difference method~\cite{burden2015}, the group delay can be expressed as the negative first-order derivative of the phase function as follows:
+\begin{equation}
+\begin{split}\label{eq002_1}
+    \upbeta[k] & = -\frac{\uppsi[k+1] - \uppsi[k-1]}{(k+1) - (k-1)} \\
+    & = \frac{2\uppi}{N} k,\quad 0\leq k\leq N-1,  
+\end{split}    
+\end{equation}
+revealing that $\upbeta[k]\in \left[0,2\uppi(N-1)/N \right]$ is a strictly increasing sequence with a uniform resolution equal to $2\uppi/{N}$. Although group delay is traditionally defined in the context of linear time-invariant systems, it can also be applied directly to signals, as discussed in~\cite{Cohen2000, Flandrin2001}. In this signal-centric interpretation, temporal dispersion can be inferred from the spectral structure of the signal itself. To formalize this interpretation, the analysis relies on the stationary-phase approximation of chirp signals~\cite{Flandrin2001}, which establishes a direct correspondence between spectral components and their dominant time instants. Under this principle, the group delay describes the localization of spectral components in the discrete-time domain~\cite{Cohen2000}. Consequently, analyzing the group delay provides a means of determining the temporal localization of the signal.
+
+Based on \eqref{eq002_1}, the sequence \mbox{$\upbeta[k],  \quad 0 \leq k \leq N-1$}, obtained from a digitization process applied to $g_a(t)$, depends upon the sign of $\alpha$ in \eqref{eq:000} and, consequently, it is strictly decreasing or strictly increasing to ensure that its samples are distinct\footnote{This constraint can be relaxed as far as the samples of $\upbeta[k]$ are distinct.}. The absolute value of $\alpha$ is also important and will be exploited later. Moreover, considering that $\upbeta[k]$ is obtained in the discrete-frequency domain, it must comply with the following constraint:
+\begin{equation}\label{eq003_1}
+    \upbeta_{\uppi}[k] \triangleq -\upbeta[k] \bmod (2\uppi) ,\quad 0\leq k\leq N-1,
+\end{equation}
+meaning the sequence $\upbeta[k], \quad 0 \leq k \leq N-1$, is mapped into the entire range $[0, 2\uppi)$\footnote{This is true because of the property related to the phase function in the frequency domain of a discrete-time sequence}. If the mapping covers the entire range $[0, 2\uppi)$, then the chirp sequence occupies the whole interval in the discrete-time domain (\textit{i.e.}, $n=0,\cdots,N-1$). This is achieved using the expression given by
+\begin{align}\label{eq003_2}
+    n \triangleq \dfrac{\upbeta_\uppi[k]}{\frac{2\uppi}{N}},
+\end{align}
+since the stationary-phase approximation can be applied to a chirp sequence~\cite{Flandrin2001}. 
+Thus, \eqref{eq003_2} establishes a direct correspondence between the spectral group delay and the time indices. As illustrated in Figure~\ref{fig:3specOCDM}, this linear relationship confirms that the complex-valued chirp sequence spans the entire sample interval $n=0,\dots,N-1$, in the discrete-time domain.
+
+\begin{figure}[t!]
+  \centering
+  \caption{Illustration of the group delay for the complex-valued chirp sequence.}
+    \label{fig:3specOCDM}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch03/ocdm_evo_rate}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.5cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+%-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\subsection{\textbf{Type-IV Real-Valued DFnT}} \label{subsec3: mod_dfnt}
+To enable baseband data communication, the authors of~\cite{Dib2020} proposed an alternative real-valued \ac{DFnT} matrix that allows the generation of a real-valued chirp sequence, \textit{i.e.}, a one-dimensional time-domain sequence. Here, this formulation is referred to as Type-IV real-valued \ac{DFnT} matrix since it corresponds to the fourth \ac{OCDM} technique introduced for baseband data communications in~\cite{Dib2020}. This matrix is obtained by modifying the frequency-domain samples of the chirp sequence, as follows:
+\begin{align}\label{eq004}
+    G_1[k] =\begin{cases}
+			\e^{-\im \frac{\uppi}{N} k^2}, & 0\leq k < N/2\\
+            \e^{\im \frac{\uppi}{N} k^2}, & N/2\leq k \leq N-1
+		 \end{cases}.
+\end{align}
+The first-order derivative for the phase function related to \eqref{eq004} is given by
+\begin{align}\label{eq005}
+   \upbeta_1[k] =\begin{cases}
+			\frac{2\uppi}{N} k, & 0\leq k < N/2\\
+            -\frac{2\uppi}{N}k, & N/2\leq k \leq N-1
+		 \end{cases}.
+\end{align}
+Consequently, $\upbeta_1[k]\in \left[-(2\uppi/N)(N-1),-\uppi\right] \cup \left[0,\uppi\right)$ with a resolution of $2\uppi /N$. Applying \eqref{eq005} into \eqref{eq003_1} results in 
+\begin{align}\label{eq006}
+   \upbeta_{\uppi,1}[k] \in \left[\uppi, \frac{2 \uppi}{N}(N-1) \right],\,\,0\leq k \leq N-1,
+\end{align}
+meaning the choice made in \eqref{eq005} only allows us to cover the second half of the range $[0,2\uppi)$ or the interval defined by $n=N/2,\cdots,N-1$ in the discrete-time domain.
+
+Now, considering $G_2[k]=G_1^* [k],\,\,0 \leq k \leq N-1$, where $(\cdot)^*$ denotes the conjugate operator, it results in a different implementation of the real-valued chirp sequence for Type-IV (\textit{i.e.}, a change in chirp sweep direction). In this case, the group delay is given by
+\begin{align}\label{eq007}
+\upbeta_2[k] =\begin{cases}
+			 \frac{2\uppi}{N} k, & 0\leq k < N/2\\
+            -\frac{2\uppi}{N}k, & N/2\leq k \leq N-1
+		 \end{cases},
+\end{align}
+so that $\upbeta_2[k] \in \left(-\uppi,0\right] \cup \left[\uppi,\frac{2\uppi(N-1)}{N}\right] $ with a resolution of $2\uppi /N$. Applying \eqref{eq003_1} in \eqref{eq007} results in
+\begin{align}\label{eq008}
+   \upbeta_{\uppi,2}[k] \in  \left[0, \uppi\right),\,\,0\leq k \leq N-1,
+\end{align}
+indicating that only the first half of the range $[0,2\uppi)$ is covered, corresponding to the interval defined by $n=0,\cdots,N/2-1$ in the discrete-time domain.
+
+The results in \eqref{eq006} and \eqref{eq008} highlight that the discrete-frequency domain samples for the sequences $\{G_1[k]\}_{k=0}^{N-1}$ and $\{G_2[k]\}_{k=0}^{N-1}$ result in group delays that do not cover the whole range $[0,2\uppi)$, as required. Therefore, the Type-IV real-valued \ac{DFnT} matrix, despite being real-valued, fails to fully occupy the available block duration.
+
+%-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\subsection{\textbf{Proposed Real-Valued DFnT}} \label{subsec3: cor_dfnt}
+To overcome the constraint shown in Subsection~\ref{subsec3: mod_dfnt}, it is here proposed to replace the parameter $\uppi/N$ in \eqref{eq004} by $\uppi/(N/2)$—\textit{i.e.}, to apply $\alpha = 2$ in \eqref{eq:000}—, resulting in the following discrete-frequency domain samples for the chirp sequence:
+\begin{align}\label{eq009}
+    G_{1\text{a}}[k] \triangleq \begin{cases}
+			\e^{-\im \frac{2\uppi}{N} k^2}, & 0\leq k < N/2\\
+            \e^{\im \frac{2\uppi}{N} k^2}, & N/2\leq k \leq N-1
+		 \end{cases}     .
+\end{align}
+This equation defines the discrete-frequency domain samples of the proposed chirp sequence. Consequently, the group delay becomes
+\begin{align}\label{eq010}
+\upbeta_{1\text{a}}[k] =\begin{cases}
+			 \frac{4\uppi}{N} k, & 0\leq k < N/2\\
+            -\frac{4\uppi}{N}k, & N/2\leq k \leq N-1
+		 \end{cases},
+\end{align}
+leading to \mbox{$\upbeta_{1\text{a}}[k] \in  \left[-(4\uppi/{N})(N-1),-2\uppi\right] \cup \left[0,2\uppi\right)$} with a resolution of $4\uppi /N$, and when substituted into \eqref{eq003_1}, yields
+\begin{equation}\label{eq011_1}
+    \upbeta_{\uppi,1\text{a}}[k]\in [0,2\uppi),\,\,0\leq k \leq N-1.
+\end{equation}
+
+\begin{figure}[t!]
+  \centering
+  \caption{Illustration of the group delay for the real-valued chirp sequences.}
+    \label{fig:3spec}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch03/evo_rate}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.5cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+To handle the same constraint in the sequence $\{G_2[k]\}_{k=0}^{N-1}$, the conjugate of $G_{1\text{a}}[k]$ is considered, \textit{i.e.}, \mbox{$G_{2\text{a}}[k]=G_{1\text{a}}^*[k]$}, which refers to the proposed sequence with a change in the chirps sweep direction. In this case, the group delay is
+\begin{align}\label{eq011}
+\upbeta_{2\text{a}}[k] =\begin{cases}
+			 -\frac{4\uppi}{N} k, & 0\leq k < N/2\\
+            \frac{4\uppi}{N}k, & N/2\leq k \leq N-1
+		 \end{cases},
+\end{align}
+in which \mbox{$\upbeta_{2\text{a}}[k]\in \left(-2\uppi,0\right] \cup \left[2\uppi,(4\uppi/{N})(N-1)\right]$} with a resolution of $4\uppi /N$. Again, applying \eqref{eq011}  into \eqref{eq003_1}  results in 
+\begin{equation}\label{eq012}
+    \upbeta_{\uppi,2\text{a}}[k]\in [0,2\uppi),\,\,0\leq k \leq N-1.
+\end{equation}
+In other words, the group delay for the proposed chirp sequences lies in the whole range of values $[0,2\uppi)$; consequently, these sequences cover the entire interval of samples, \textit{i.e.}, $n=0,\cdots,N-1$, in the discrete-time domain. To illustrate this behavior, Figure~\ref{fig:3spec} compares the spectral coverage regions of a chirp sequence for the Type-IV \ac{OCDM} technique against the proposed chirp sequence. Overall, the sequences $\{G_{1\text{a}}[k]\}_{k=0}^{N-1}$ and $\{G_{2\text{a}}[k]\}_{k=0}^{N-1}$ result in chirp sequences that correctly span the entire interval $[0,2\uppi)$, thus overcoming the limitations observed in \eqref{eq006} and \eqref{eq008}. %From a system implementation perspective, the deployment of these corrected kernels for baseband transmission constitutes the so-called \ac{HS}-\ac{OCDM} technique.
+
+%Although chirp signals are typically defined in the time domain, their stationary-phase approximation also provides a meaningful description in the frequency domain~\cite{Flandrin2001}. This principle establishes a direct correspondence between spectral components and their dominant time instants, such that the group delay becomes the reciprocal mapping of the signal’s instantaneous frequency~\cite{Cohen2000}. As previously discussed, the stationary-phase principle implies that the group delay serves as a direct descriptor of the temporal localization of the spectral components
+As previously established, although chirp signals are typically defined in the time domain, their stationary-phase approximation also provides a meaningful description in the frequency domain~\cite{Flandrin2001}. This principle establishes a direct correspondence between spectral components and their dominant time instants, such that the group delay becomes the reciprocal mapping of the signal’s instantaneous frequency~\cite{Cohen2000}. This behavior is illustrated in Figure~\ref{fig:3chirp_spec}, which portrays the time–frequency representation of a single chirp. In particular, the chirps associated with $G_1(\e^{\im\omega})$ and $G_2(\e^{\im\omega})$ occupy distinct halves of the total time period, matching, respectively, the intervals $\upbeta_{\uppi,1}[k]$ and $\upbeta_{\uppi,2}[k]$, also illustrated in Figure~\ref{fig:3spec}. Hence, the group delay can be interpreted as a direct descriptor of the temporal localization of the frequencies, see \eqref{eq003_2}.
+\begin{figure}[t!]
+  \centering
+  \caption{Illustration of the time-frequency representation of one chirp sequence associated with the Type-IV ($\alpha=1$) and proposed ($\alpha=2$) chirp sequences.}
+    \label{fig:3chirp_spec}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch03/time_freq}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.5cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+  
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{THE CHIRP SEQUENCE FOR THE PROPOSED DFnT MATRIX} \label{sec:3real}
+This section proceeds to derive the chirp sequence associated with the proposed \ac{DFnT} matrix. This sequence satisfies the necessary conditions for generating real-valued signals; therefore, it adheres to the \ac{HS} property. The process begins by applying the inverse of the normalized $N$-length \ac{DFT} to $G_{1\text{a}}[k],\,k=0,\cdots,N-1$. Thus, the resulting sequence in the discrete-time domain is given by
+\begin{equation}\label{eq:ga_inv1}
+    g_{1\text{a}}[n] = \frac{1}{N} \sum^{N-1}_{k=0} G_{1\text{a}}[k]\e^{\im \frac{2\uppi}{N}nk}, \,\, n=0,\cdots,N-1.
+\end{equation}
+As $G_{1\text{a}}[k]$ satisfies the \ac{HS} property in~\eqref{eq009},~\eqref{eq:ga_inv1} can be rewritten as
+\begin{align} \label{eq:ga_inv}
+    g_{1\text{a}}[n] 
+    &= \frac{1}{N} \left( \sum\limits_{k=0}^{N/2-1} \e^{-\im \frac{2\uppi}{N} k^2} \e^{\im \frac{2\uppi}{N}nk} + \sum\limits_{k=N/2}^{N-1} \e^{\im \frac{2\uppi}{N} k^2} \e^{\im \frac{2\uppi}{N}nk} \right) \nonumber \\ 
+    &\overset{(a)}{=} \frac{1}{N}\left(\sum\limits_{k=0}^{N/2-1} \e^{-\im \frac{2\uppi}{N} k^{2}} \e^{\im \frac{2\uppi}{N} n k} + \sum\limits_{k=0}^{N/2-1} \e^{\im \frac{2\uppi}{N} \left( k+\frac{N}{2} \right)^{2}}\e^{\im \frac{2\uppi}{N} n \left( k+\frac{N}{2} \right)}\right) \nonumber \\ 
+    &= \frac{1}{N}\left(\sum\limits_{k=0}^{N/2-1} \e^{-\im \frac{2\uppi}{N} k^{2}} \e^{\im \frac{2\uppi}{N} n k} + \sum\limits_{k=0}^{N/2-1} \e^{\im \frac{2\uppi}{N} k^{2}} \e^{\im 2\uppi k} \e^{\im  \frac{N\uppi}{2}} \e^{\im \frac{2\uppi}{N} n k} \e^{\im \uppi n}\right) \nonumber \\ 
+    &\overset{(b)}{=} \frac{1}{N}\left(\sum\limits_{k=0}^{N/2-1} \e^{-\im \frac{2\uppi}{N} k^{2}} \e^{\im \frac{2\uppi}{N} n k} +\e^{\im \frac{N\uppi}{2}} \e^{\im \uppi n}\sum\limits_{k=0}^{N/2-1} \e^{\im \frac{2\uppi}{N} k^{2}} \e^{\im \frac{2\uppi}{N} n k}\right) \nonumber \\ 
+    &=  \frac{1}{N} \left( \sum\limits_{k=0}^{N/2-1} \e^{-\im \frac{2\uppi}{N} (k - \frac{n}{2})^2} \e^{\im \frac{\uppi n^{2}}{2N}} +  \e^{\im \frac{N\uppi}{2}}(-1)^{n} \sum\limits_{k=0}^{N/2-1} \e^{\im \frac{2\uppi}{N} (k + \frac{n}{2})^2} \e^{-\im \frac{\uppi n^{2}}{2N}} \right) \nonumber \\ 
+    &= \frac{1}{N} \left( \e^{\im \frac{\uppi n^2}{2N}} \sum\limits_{k=0}^{N/2-1} \e^{-\im \frac{2\uppi}{N} (k - \frac{n}{2})^2} +   \e^{\im \frac{N\uppi}{2}}(-1)^n \e^{-\im \frac{\uppi n^2}{2N}}\sum\limits_{k=0}^{N/2-1}  \e^{\im \frac{2\uppi}{N} (k + \frac{n}{2})^2} \right) \nonumber\\
+    &= \frac{1}{N} \left( \e^{\im \frac{\uppi n^2}{2N}} \sum\limits_{k=0}^{N/2-1} \e^{-\im \frac{2\uppi}{N} (k - \frac{n}{2})^2} +   (-1)^{\frac{N}{2}}(-1)^n \e^{-\im \frac{\uppi n^2}{2N}}\sum\limits_{k=0}^{N/2-1} \e^{\im \frac{2\uppi}{N} (k + \frac{n}{2})^2} \right),
+\end{align}
+where in $(a)$ the change of variable $k \rightarrow k + N/2$ is applied, and in $(b)$ the term \mbox{$\exp(\im2\uppi k) = 1,\forall k \in \mathbb{N}$}, both within the second summation. Since $N$ is even, a further simplification can be obtained by assuming $N$ as a power of two, as long as $N = 2^{p}$, $p \ge 2$. In this case, $(-1)^{N/2}=1$, and then
+\begin{equation}\label{eq:g1a_general}
+    g_{1\text{a}}[n] = \frac{1}{N} \left( \e^{\im \frac{\uppi n^2}{2N}} \sum\limits_{k=0}^{N/2-1} \e^{-\im \frac{2\uppi}{N} (k - \frac{n}{2})^2} +  (-1)^n \e^{-\im \frac{\uppi n^2}{2N}}\sum\limits_{k=0}^{N/2-1} \e^{\im \frac{2\uppi}{N} (k + \frac{n}{2})^2} \right).
+\end{equation}
+To obtain closed-form expressions, it is instructive to analyze the sequence behavior separately for even and odd indices, which is done henceforth. 
+%-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\subsection{\textbf{Derivation for Even Indices}}
+For even values of $n$, \textit{i.e.}, $n = 2\ell, \forall\ell \in \mathbb{N}_*$, note that $(-1)^{2\ell}=1$ and $\uppi n^2/(2N) = 2\uppi \ell^2/N$, such that~\eqref{eq:g1a_general} becomes:
+\begin{align} \label{eq:g_even_intermediate}
+g_{1\text{a}}[2\ell] & = \frac{1}{N} \left( \e^{\im \frac{2\uppi \ell^2}{N}} \sum\limits_{k=0}^{N/2-1} \e^{-\im \frac{2\pi}{N} (k - \ell)^2} + \e^{-\im \frac{2\uppi \ell^2}{N}}\sum\limits_{k=0}^{N/2-1} \e^{\im \frac{2\pi}{N} (k + \ell)^2} \right).
+\end{align}
+The summations in \eqref{eq:g_even_intermediate} are quadratic Gauss sums over a period of $M=N/2$. Since $M$ is an even integer and the sum is over a complete period, the integer shifts $\pm\ell$ do not change the result. Then the sums evaluate to $\sum_{k=0}^{M-1} \exp(\mp\im\pi k^2/M) = \sqrt{M} \exp(\mp\im\pi/4)$. Applying this result yields
+\begin{align}\label{eq:g_even}
+    g_{1\text{a}}[2\ell]  & =  \frac{1}{N} \left( \e^{\im \frac{2\uppi}{N}\ell^2} \sqrt{\frac{N}{2}} \e^{-\im \frac{\pi}{4}} +  \e^{-\im \frac{2\uppi}{N}\ell^2} \sqrt{\frac{N}{2}} \e^{\im \frac{\pi}{4}} \right) \nonumber\\
+    & = \sqrt{\frac{2}{N}} \cos\left(\frac{2\uppi}{N}\ell^2 - \frac{\uppi}{4}\right).
+\end{align}
+Therefore, for even indices, the chirp sequence in baseband simplifies to a closed-form, real-valued cosinusoidal expression. 
+%-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\subsection{\textbf{Derivation for Odd Indices}}
+For odd indices,~\eqref{eq:g1a_general} does not simplify to a single cosine term, but can be expressed as a sum of real-valued cosine components. To show this,~\eqref{eq:ga_inv1} is first rewritten as
+\begin{align}\label{eq:g_odd_start}
+    g_{1\text{a}}[n] &= \frac{1}{N} \left( G_{1\text{a}}[0] + \e^{\im \pi n} G_{1\text{a}}\left[\frac{N}{2}\right] + \sum_{k=1}^{N/2-1}  G_{1\text{a}}[k]\e^{\im \frac{2\uppi}{N}nk} + G_{1\text{a}}^*[k]\e^{-\im \frac{2\uppi}{N}nk}  \right) \nonumber \\ 
+    &= \frac{1}{N} \left( G_{1\text{a}}[0] + \e^{\im \pi n} G_{1\text{a}}\left[\frac{N}{2}\right] + \sum_{k=1}^{N/2-1}  \e^{-\im \frac{2\uppi}{N}(k^2 - nk)} + \e^{\im \frac{2\uppi}{N}(k^2 - nk)}  \right) \nonumber \\
+    & = \frac{1}{N} \left( G_{1\text{a}}[0] + \e^{\im \pi n} G_{1\text{a}}\left[\frac{N}{2}\right] + \sum_{k=1}^{N/2-1} 2\cos\left( \frac{2\pi}{N}[k^2 - nk]\right)  \right).
+\end{align}
+This expression is valid as the \ac{HS} property ensures that $G_{1\text{a}}[0]$ and $G_{1\text{a}}[N/2]$ are real-valued. Considering odd values of $n$, \textit{i.e.}, $n = 2\ell+1,\forall\ell \in \mathbb{N}$, and assuming $N = 2^{p}$, $p \ge 2$, the following result is obtained: 
+\begin{align} \label{eq:g_odd}
+    g_{1\text{a}}[2\ell+1] & = \frac{1}{N} \left( G_{1\text{a}}[0] + \e^{\im \pi (2\ell + 1)} G_{1\text{a}}\left[\frac{N}{2}\right] + \sum_{k=1}^{N/2-1} 2\cos\left( \frac{2\pi}{N}[k^2 - (2\ell + 1)k]\right)  \right) \nonumber \\ 
+    &= \frac{1}{N} \left( 1 + (-1) (1) + \sum_{k=1}^{N/2-1} 2\cos\left( \frac{2\pi}{N}[k^2 - (2\ell + 1)k]\right)  \right) \nonumber \\
+    &=  \frac{2}{N} \sum_{k=1}^{N/2-1} \cos\left( \frac{2\uppi}{N} [k^2 - k(2\ell+1)] \right).
+\end{align}
+In contrast to the even-indexed samples, the odd-indexed samples in the proposed chirp sequence are thus defined by a superposition of multiple real-valued cosine components.
+%-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\subsection{\textbf{The Conjugate Chirp Sequence}}
+Building upon the previous development, a similar procedure can be carried out for the conjugate sequence $G_{2\text{a}}[k]=G_{1\text{a}}^*[k]$. Owing to the conjugate symmetry in the frequency domain, its inverse DFT yields the time-reversed conjugate of the corresponding waveform, which remains real-valued~\cite{oppenheim2010}. Consequently, the resulting chirp sequence $g_{2\text{a}}[n]$ can be expressed as 
+\begin{equation}
+    g_{2\text{a}}[n] = g_{1\text{a}}^{*}[\langle -n\rangle_N], \quad n=0,\cdots,N-1,
+\end{equation}
+in which $\langle a\rangle_{b} = a \mod b$. Since $g_{1\text{a}}[n]$ is real-valued, the conjugation has no effect, and the relationship simplifies to $g_{2\text{a}}[n] = g_{1\text{a}}[\langle -n\rangle_N]$. A more detailed inspection can be made by separating the indices of $n$ into its even and odd components.
+
+For even indices , \textit{i.e.}, $n = 2\ell$, $g_{2\text{a}}[2\ell] = g_{1\text{a}}[\langle -2\ell\rangle_N] = g_{1\text{a}}[N-2\ell]$ since $0\leq 2\ell\leq N-2$. Substituting this into~\eqref{eq:g_even} yields
+\begin{align} \label{eq:g_even2}
+    g_{2\text{a}}[2\ell] &= \sqrt{\frac{2}{N}} \cos\left(\frac{2\uppi}{N}[N-2\ell]^2 - \frac{\uppi}{4}\right) \nonumber\\
+    &= \sqrt{\frac{2}{N}} \cos\left(\frac{2\uppi}{N}\ell^2 - \frac{\uppi}{4}\right).
+\end{align}
+The even-indexed samples, therefore, exhibit even symmetry around the midpoint of the sequence. This symmetry implies that the time-reversal operation induced by the conjugate relationship leaves the even samples unchanged, \textit{i.e.}, $g_{2\text{a}}[2\ell] = g_{1\text{a}}[2\ell]$.
+
+For odd values of $n$, \textit{i.e.}, $n=2\ell + 1$, $g_{2\text{a}}[2\ell + 1] = g_{1\text{a}}[\langle -2\ell-1\rangle_N] = g_{1\text{a}}[N-2\ell-1]$. Given that, from~\eqref{eq:g_odd} it follows that
+\begin{align} \label{eq:g_odd2}
+    g_{2\text{a}}[2\ell + 1] &= \frac{2}{N} \sum_{k=1}^{N/2-1} \cos\left( \frac{2\uppi}{N} \left[k^2 - k(N -2\ell-1)\right] \right) \nonumber \\
+    & = \frac{2}{N} \sum_{k=1}^{N/2-1} \cos\left( \frac{2\uppi}{N} \left[k^2 + k(2\ell+1)\right] \right).
+\end{align}
+Unlike the even-indexed case, the odd-indexed samples of $g_{1\text{a}}[n]$ do not possess even symmetry. Consequently, the time-reversal operation modifies the phase terms of the cosine summation, leading to distinct sample values between the two sequences, \textit{i.e.}, $g_{2\text{a}}[2\ell + 1] \neq g_{1\text{a}}[2\ell + 1]$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{HERMITIAN SYMMETRIC PROPERTY FOR BASEBAND DATA COMMUNICATION} \label{sec:3hs_prt}
+Discrete transforms are widely used to implement orthogonal multiplexing techniques~\cite{Weins1971, Ouyang2016, Bemani, Colen2020, Moreira2025}. In practical baseband transmission, however, these techniques must generate a real-valued signal representation, which, in turn, imposes an \ac{HS} constraint on their discrete-frequency representation. As previously mentioned, in \ac{OFDM}-based systems, this requirement is readily satisfied by exploiting the conjugate symmetry of the \ac{DFT}. In contrast, for the \ac{OCDM} technique, the underlying \ac{DFnT} does not exhibit the same HS property as the \ac{DFT}. Consequently, achieving a real-valued discrete-time \ac{OCDM} waveform requires an appropriate choice of the \ac{DFnT} kernel so that the resulting spectral samples satisfy an analogous symmetry condition.
+
+In this context, to implement the \ac{OCDM} technique for baseband data communication, the sequences $\{G_{1\text{a}}[k]\}_{k=0}^{N-1}$ or $\{G_{2\text{a}}[k]\}_{k=0}^{N-1}$ should be applied to ensure that the subchirps fully occupy the available time period. This is required by the Hermitian symmetry property in the discrete-frequency domain, which ensures that the corresponding discrete-time domain signal is real-valued.
+
+Since the \ac{DFnT} matrix possesses a circulant structure, the transformation from the discrete-Fresnel to the discrete-time domain can be realized through the circular convolution of the Fresnel-domain sequence with a chirp sequence. In this sense, let $\{\tilde{\dot{x}}[n]\}_{n=0}^{(N/2)-1}$ denote a $(N/2)$-length complex sequence that represents a \ac{DFnT}-domain sequence $\{\dot{x}[l]\}_{l=0}^{(N/2)-1}$ in the discrete-time domain.
+Now, let a $(N/2)$-length chirp sequence in the discrete-time domain be represented by $g_\tau[n]=g(t)|_{t=nT,\,\,n=0,\cdots,(N/2)-1} = \exp(\im \uppi/4)\exp(-\im 2 \uppi n^2/N),\,\,0 \leq n \leq (N/2)-1$. The circular convolution between these sequences is expressed as
+\begin{align} \label{eq0x1}
+\tilde{x}[n] &= \tilde{\dot{x}}[n] \circledast g_\tau[n] \nonumber \\
+&=\sum_{m=0}^{N/2-1}\tilde{\dot{x}}[m]g_\tau[\langle n-m\rangle_{N/2}],\quad n=0,\cdots,N/2-1, 
+\end{align}
+in which $\circledast$ denotes the circular convolution operation. Exploiting the circular convolution property~\cite{Mitra}, \eqref{eq0x1} is equivalently described in the discrete-frequency domain as follows:
+\begin{equation}  \label{eq_cnvf}
+    \tilde{X}[k] = \tilde{\dot{X}}[k] G_\tau[k],\qquad k=0,\cdots,N/2-1,
+\end{equation}
+where $\tilde{\dot{X}}[k]$ and $G_\tau[k]= \exp(-\im 2\uppi k^2/N )$ are the $k$-th samples of the normalized $(N/2)$-point \ac{DFT} of sequences $\{\tilde{\dot{x}}[n]\}_{l=0}^{(N/2)-1}$ and  $\{g_\tau[n]\}_{n=0}^{(N/2)-1}$, respectively. 
+
+The $(N/2)$-length complex sequence, $\{\tilde{x}[n]\}_{l=0}^{(N/2)-1}$, denoted by \eqref{eq0x1}, can be transformed into a $N$-length real sequence $\left( \text{\textit{i.e.}}, \{{x}[n]\}_{k=0}^{N-1}\right)$ in the discrete-time domain. This transformation can be achieved by applying the \ac{HS} property on its frequency-domain representation \eqref{eq_cnvf} to create an $N$-point discrete-frequency domain sequence, ${X}[k]$. This procedure is analogous to the method adopted to obtain \ac{OFDM} in the baseband—\textit{i.e.}, \ac{DMT}~\cite{Giroto2018Alloc}. As a result, the mapping from the $(N/2)$-point discrete-frequency domain complex-valued sequence $\tilde{X}[k]$ to the $N$-point Hermitian-symmetric discrete-frequency domain sequence ${X}[k]$ is given by
+\begin{equation} \label{map1}
+	{X}[k] = 
+\begin{cases}
+	\Re\left\{\tilde{X}[\langle 0\rangle_{N/2}]\right \}, & k=0 \\
+	\tilde{X}[\langle k\rangle_{N/2}], & k=1,\cdots,N/2-1\\
+        \Im\left \{\tilde{X}[\langle 0\rangle_{N/2}]\right \}, & k=N/2 \\
+	\tilde{X}^*\left[\langle \frac{N}{2} - k\rangle_{N/2}\right], & k=N/2+1,\cdots,N-1
+\end{cases},
+\end{equation}
+where $\Re\{\cdot\}$ and $\Im\{\cdot\}$ denote, respectively, the real and the imaginary part. 
+
+Substituting~\eqref{eq_cnvf} into~\eqref{map1}, the expression becomes
+\begin{equation}
+	{X}[k] =
+	\begin{cases}
+	\Re \! \left \{\tilde{\dot{X}}[\langle 0\rangle_{N/2}] \right \}\! G_\tau[\langle 0\rangle_{N/2}], & k=0 \\
+	\tilde{\dot{X}}\![\langle k\rangle_{N/2}] G_\tau\![\langle k\rangle_{N/2}], & k=1,\cdots, N/2-1\\
+	\Im  \left \{\tilde{\dot{X}}[\langle 0\rangle_{N/2}] \right \} G_\tau[\langle 0\rangle_{N/2}], & k=N/2 \\
+	\tilde{\dot{X}}^*\![\langle \tfrac{N}{2}-k\rangle_{N/2}]{G_\tau^*\![\langle \tfrac{N}{2}-k\rangle_{N/2}]}, & k=N/2+1,\cdots,N-1
+	\end{cases},
+\end{equation}
+which can be compactly expressed as
+\begin{equation}
+    {X}[k] = \tilde{\dot{X}}_{\mathrm{h}}[k] \, G_{\mathrm{h}}[k],
+\end{equation}
+with $\{\tilde{\dot{X}}_{\mathrm{h}}[k]\}_{k=0}^{N-1}$ and $\{\tilde{\dot{X}}[k]\}_{k=0}^{N/2-1}$ denoting the \ac{HS} versions of $\{\tilde{\dot{X}}[k]\}_{k=0}^{N/2-1}$ and $\{G_\tau[k]\}_{k=0}^{N/2-1}$, respectively. Furthermore, the sequence $\{G_{\mathrm{h}}[k]\}_{k=0}^{N-1}$ is defined as
+\begin{align}
+G_{\mathrm{h}}[k] & \triangleq 
+\begin{cases}
+\e^{-\im \tfrac{2\uppi}{N} (0)^2}, & k=0 \\[4pt]
+\e^{-\im \tfrac{2\uppi}{N} k^2}, & k=1,\cdots,N/2-1 \\[4pt]
+\e^{\im \tfrac{2\uppi}{N} \left(\frac{N}{2}\right)^2}, & k=N/2 \quad  \\[4pt]
+\e^{\im \tfrac{2\uppi}{N} k^2}, & k=N/2+1,\cdots,N-1
+\end{cases}.
+\end{align}
+From \eqref{eq009} in Section~\ref{sec:3const}, it is known that  
+\begin{align}
+G_{1\text{a}}[k] &= 
+\begin{cases}
+\e^{-\im \tfrac{2\uppi}{N} (0)^2}, & k=0 \\[4pt]
+\e^{-\im \tfrac{2\uppi}{N} k^2}, & k=1,\cdots,N/2-1 \\[4pt]
+\e^{\im \tfrac{\uppi N}{2}}, & k=N/2 \quad  \\[4pt]
+\e^{\im \tfrac{2\uppi}{N} k^2}, &k=N/2+1,\cdots,N-1
+\end{cases}.
+\end{align}
+Consequently, it follows that \mbox{$G_{\mathrm{h}}[k]=G_{1\text{a}}[k]$}, \mbox{$k=0,\cdots,N-1$, $ \quad\forall N=2^p$}, \mbox{$\,p\in \mathbb{N}|\geq2$}. Moreover, it also holds that $G_{\mathrm{h}}^*[k]=G_{2\text{a}}[k], \,\,k=0,\cdots,N-1,\quad\forall N=2^p$, $\,p\in \mathbb{N}|\geq2$. Note that such a constraint on $N$ is fulfilled in all \ac{OCDM}-based techniques, which typically employ $N \geq 4$. Finally, the equivalence between $G_{\mathrm{h}}[k]$ and $G_{1\text{a}}[k]$, also implies that their inverse \acp{DFT} coincide. Therefore, the real-valued chirp sequences derived in~\eqref{eq:g_even} and~\eqref{eq:g_odd} can be directly interpreted as the inverse-transformed versions of the Hermitian-symmetric sequence $G_{\mathrm{h}}[k]$. By the same reasoning $G_{\mathrm{h}}^*[k]=G_{2\text{a}}[k]$, whose time-domain counterpart is given by~\eqref{eq:g_even2} and~\eqref{eq:g_odd2}.
+
+% Section~\ref{Sec_Results} shows that the \ac{HS}-\ac{OCDM} technique achieves a performance improvement compared to the Type-IV \ac{OCDM} technique proposed in~\cite{Dib2020} because it fully occupies the spectrum range, as well portrayed in Section~\ref{sec:formulation}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{HS-OCDM DESCRIPTION} \label{sec:3conseq}
+% Having established the principles governing chirp sequences, this section shifts the focus toward the properties that emerge when these sequences are employed in baseband data communication systems. In this regard, the discussion concentrates on the key implications of adopting the proposed chirp sequences introduced in Subsection~\ref{subsec3: cor_dfnt}, whose symmetry properties guarantee full discrete-time domain occupancy of the resulting chirp waveforms. \corb{In this context, by integrating the modified kernel derived in Section~\ref{sec:3const} with the Hermitian symmetry mapping detailed in Section~\ref{sec:3hs_prt}, it is now possible to formally define the \ac{HS}-\ac{OCDM} technique for baseband communications.} The subsections that follow examine the structural and functional characteristics induced by this design choice, including the orthogonality of the resulting basis functions, the transceiver architecture, the temporal behavior of their waveforms, and how these features compare with those of the Type-IV chirp sequences introduced in Subsection~\ref{subsec3: mod_dfnt}.
+
+Having established the principles governing chirp sequences, this section shifts the focus toward the properties that emerge when these sequences are employed in baseband data communication systems. In this regard, the discussion concentrates on the key implications of adopting the proposed chirp sequences introduced in Subsection~\ref{subsec3: cor_dfnt}, whose symmetry properties guarantee full discrete-time domain occupancy of the resulting chirp waveforms. The subsections that follow examine the structural and functional characteristics induced by this design choice, including the orthogonality of the resulting basis functions, the temporal behavior of their waveforms, and how these features compare with those of the Type-IV chirp sequences presented in Subsection~\ref{subsec3: mod_dfnt}.
+
+
+%-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\subsection{\textbf{The DFnT Unitary Property}} \label{subsec:unitary_property}
+Let $\boldsymbol{\Upgamma}$ be an $N$-length diagonal matrix whose entries are defined by the discrete-frequency domain samples of the proposed chirp sequence, $G_{\text{1a}}[k]$\footnote{Equivalently, the conjugate version $\boldsymbol{\Upgamma}^*$, defined by the sequence $G_{\text{2a}}[k]$, can be employed.}. Since the resulting \ac{DFnT} matrix possesses a circulant structure, it can be diagonalized by the normalized \ac{DFT} matrix $\mathbf{F} \in \mathbb{C}^{N\times N}$. Consequently, by pre-multiplying $\boldsymbol{\Upgamma}$ by $\mathbf{F}$ and post-multiplying by the \ac{IDFT} matrix $\mathbf{F}^\dagger$, one obtains:
+\begin{equation} \label{eq:orto1}
+    \boldsymbol{\Upphi} = \mathbf{F}^\dagger\boldsymbol{\Upgamma}\mathbf{F},
+\end{equation}
+in which $\boldsymbol{\Upphi} \in \mathbb{R}^{N\times N}$ is the proposed real-valued \ac{DFnT} matrix.
+
+Also, if $\boldsymbol{\Upphi}$ owns the unitary property $\boldsymbol{\Upphi}\boldsymbol{\Upphi}^\dagger = \boldsymbol{\Upphi}^\dagger\boldsymbol{\Upphi} = \mathbf{I}_N$, in which $\mathbf{I}_a$ is $a$-size identity matrix. Then, from~\eqref{eq:orto1} it follows
+\begin{align} \label{eq:orto2}
+    \boldsymbol{\Upphi}\boldsymbol{\Upphi}^\dagger &= \mathbf{F}^\dagger\boldsymbol{\Upgamma}\mathbf{F} \left(\mathbf{F}^\dagger\boldsymbol{\Upgamma^\dagger}\mathbf{F}\right).
+\end{align}
+Since the normalized \ac{DFT} matrix is unitary by definition (i.e., $\mathbf{F} \mathbf{F}^\dagger = \mathbf{F}^\dagger \mathbf{F} = \mathbf{I}_N$),~\eqref{eq:orto2} simplifies to
+\begin{equation}
+\boldsymbol{\Upphi}\boldsymbol{\Upphi}^\dagger = \mathbf{F}^\dagger\left(\boldsymbol{\Upgamma}\boldsymbol{\Upgamma}^\dagger\right) \mathbf{F}.
+\end{equation}
+Thus, $\boldsymbol{\Upphi}$ is unitary if and only if the diagonal matrix $\boldsymbol{\Upgamma}$ is unitary, which requires that $\boldsymbol{\Upgamma}\boldsymbol{\Upgamma}^\dagger = \mathbf{I}_N$. Then, let $\boldsymbol{\Lambda}_{\Upgamma} = \boldsymbol{\Upgamma}\boldsymbol{\Upgamma}^\dagger$, where $k$-th diagonal element of $\boldsymbol{\Lambda}_{\Upgamma}$ is calculated as:
+% \begin{equation}
+% \Lambda_{\Upgamma,kk} = 
+%     \begin{cases}
+%         \e^{-\im \frac{2\uppi}{N}(k^2 - k^2)} = 1 , & 0\leq k < N/2\\
+%         \e^{\im \frac{2\uppi}{N}(k^2 - k^2)} =1, & N/2\leq k \leq N-1
+%     \end{cases}.
+% \end{equation}
+\begin{align}
+\Lambda_{\Upgamma,kk} &= 
+    \begin{cases}
+        \e^{-\im \frac{2\uppi}{N}k^2} \e^{\im \frac{2\uppi}{N}k^2} , & 0\leq k < N/2\\
+        \e^{\im \frac{2\uppi}{N} k^2} \e^{-\im \frac{2\uppi}{N} k^2}, & N/2\leq k \leq N-1
+    \end{cases}. \\
+    &=  \begin{cases}
+        1, & 0\leq k < N/2\\
+        1, & N/2\leq k \leq N-1
+    \end{cases}. 
+\end{align}
+In other words, $\Lambda_{\Upgamma,kk} = 1,\;\forall k$, and, consequently, $\boldsymbol{\Upgamma}\boldsymbol{\Upgamma}^\dagger = \mathbf{I}_N$, implying that $\boldsymbol{\Upgamma}$ is indeed a unitary matrix. This proves that $\boldsymbol{\Upphi}$ is also a unitary matrix, which assures that the \ac{IDFnT} is given by its Hermitian transpose. Since $\mathbf{\Phi}$ is a real-valued matrix, the inverse \ac{DFnT} can be expressed by $\mathbf{\Phi}^\text{T}$. Therefore, this unitary property guarantees that the proposed chirp sequence can be employed to form an orthonormal basis set.
+
+Essentially, this derivation provides the fundamentals for introducing the \ac{HS}-\ac{OCDM} technique. By employing the proposed \ac{DFnT} kernels defined by the chirp sequences presented in Subsection~\ref{subsec3: cor_dfnt}, the \ac{HS}-\ac{OCDM} technique ensures the transmission of real-valued signals that fully occupy the whole interval corresponding to one symbol block using mutually orthogonal subchirps. Conversely, applying the same formulation using the Type-IV chirp sequences (see Subsection~\ref{subsec3: mod_dfnt}) yields the fourth \ac{OCDM} technique reported in~\cite{Dib2020}, which shares the orthogonality property but lacks the full time-domain coverage. %as detailed in the previous section.
+
+%-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+% \subsection{\textbf{HS-OCDM architecture}}
+% \corb{With the unitary property of the proposed transform established, the complete architecture of the \ac{HS}-\ac{OCDM} system can be detailed. This technique uses the proposed DFnT matrix to modulate data symbols onto real-valued orthogonal subchirps. Figure~\ref{fig:3block_diag} illustrates the discrete real baseband HS-OCFDM comprising the transmitter,
+% communication medium modeled by a time-invariant system corrupted by the presence of additive noise, and the receiver.}
+
+% \begin{figure}[b!]
+%   \centering
+%   \caption{Block diagram of HS-OCDM technique.}
+%   \setlength{\figureheight}{4cm}
+%   \setlength{\figurewidth}{\linewidth}
+%   \input{Figures/Ch03/structure}
+%     \label{fig:3block_diag}
+%     \begin{minipage}[h]{16cm}
+%         \small
+%         \vspace{0.5cm}
+%         \hspace{0.1cm}Source: Personal collection.
+%     \end{minipage}
+% \end{figure}
+
+% At the transmitter side, the binary input data passes through a modulation process, in which they are mapped into complex-valued numbers of a given constellation. In this context, let $\overline{\dot{\mathbf{x}}}_i \in \mathbb{C}^{(N/2)\times 1}$ be the $i^{\text{th}}$ block of modulated symbols in the Fresnel-domain. Next, to ensure a real-valued signal representation in the time-domain, the input composite symbol undergoes the mapping process, producing a real-valued symbol ${\dot{\mathbf{x}}}_i \in \mathbb{C}^{(N)\times 1}$ in the Fresnel-domain. Specifically
+
+%-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\subsection{\textbf{Subchirp Waveforms}}
+Understanding the time-domain behavior of the transmitted waveforms in the \ac{HS}-\ac{OCDM} and the Type-IV \ac{OCDM} is essential for characterizing both techniques. Although the orthogonality of chirp components ensures mutual interference-free transmission in both cases, the specific temporal structure of each waveform plays a decisive role in determining its resilience to channel impairments. Therefore, it is instructive to examine the continuous-time domain waveforms of the signals generated by each technique.
+
+While both techniques achieve orthogonality in the discrete-time domain, their underlying subchirp waveforms are distinct. To provide a comparative visualization, Figure~\ref{fig:3wvf} illustrates a family of subchirp waveforms for both the \ac{HS}-\ac{OCDM} and the Type-IV \ac{OCDM} techniques during a time period of $T$ seconds, which corresponds to the duration of the subchirp sequences of $N$-length (\textit{i.e.}, $N$-length block). To obtain waveforms representative of a continuous-time counterpart to the discrete-time chirp sequences, an upsampling factor of $10$ was considered, and a linear interpolation technique was applied to obtain the subchirp waveforms in the continuous-time domain. Specifically, the waveforms in Figure~\ref{fig:3wvf}(a) are the time-reversed versions of their conjugate version in Figure~\ref{fig:3wvf}(b). This is the expected time-domain consequence of reversal in the chirp orientation. Furthermore, as the figure illustrates, the chirped waveforms in the Type-IV \ac{OCDM} technique are close to zero around half of the symbol block. This behavior has already been demonstrated in \eqref{eq006} and \eqref{eq008}, where it was observed that the spectral-to-time mapping of the original Type-IV formulation is restricted to only half of the block duration. In contrast, the waveforms in the \ac{HS}-\ac{OCDM} technique effectively span the entire symbol duration. This is the intended outcome of the modified chirp sequences $G_{1\text{a}}[k]$ or $G_{2\text{a}}[k]$, which, as demonstrated in \eqref{eq011_1} and \eqref{eq012}, are constructed to occupy the entire time period. Consequently, the full symbol-block coverage characteristic of the \ac{HS}-\ac{OCDM} waveforms is expected to enhance the system's robustness against channel impairments.
+
+\begin{figure}[t!]
+  \centering
+  \caption{A few orthogonal chirped waveforms in the time domain for the HS-OCDM and the Type-IV OCDM techniques.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch03/wave_form_full}
+    \label{fig:3wvf}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.5cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+%-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\subsection{\textbf{Chirp Rate and Group Delay}}
+In Section~\ref{sec:3const}, it was shown that the Type-IV and the proposed chirp sequences refer to the choice of $\alpha$ made, \textit{i.e.}, $\alpha=1$ and $\alpha=2$ for the former and the latter, respectively, in the complex exponential signal given by \eqref{eq:000}. Based on this information, it may be realized the existence of an infinite number of \ac{DFnT} kernels for baseband data communication based on multichirps when $\alpha \in (0,2]$\footnote{Note that the value of $\alpha$ outside the range $(0,2]$ does not make sense because the nature of the phase function.}. To illustrate this behavior, Figure~\ref{fig:3tf_cr} depicts the group-delay values of a single baseband chirp sequence for different values of $\alpha$. As observed, increasing $\alpha$ broadens the coverage of the entire $N$-length block, reaching full occupancy when $\alpha = 2$. Considering the values of $\alpha$, the following comments deserve attention:
+\begin{itemize}
+    \item $\alpha \rightarrow 0$ means the spread of the chirp sequence tends to cover zero samples of the $N$-length block.
+    \item $\alpha =1$ means the spread of the chirp sequence is equal to $N/2$ samples of the $N$-length block, resulting in the Type IV \ac{OCDM} technique.
+    \item \corb{$\alpha \rightarrow 2$} means the spread of the chirp sequence tends to the full occupancy of $N$ samples of the $N$-length block. For $\alpha=2$, the proposed \ac{HS}-\ac{OCDM} technique is obtained.
+\end{itemize}
+
+\begin{figure}[t!]
+  \centering
+  \caption{Illustration of the group-delay representation of one chirp signal for different values of $\alpha$ (chirp rate).}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch03/tf_chirp_rate}
+    \label{fig:3tf_cr}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.5cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+It is important to emphasize that \corb{$\alpha \in (0,2]$} may result in distinct multichirp techniques because $\alpha$ control the portion of the time occupancy of the chirp signal in time period corresponding a symbol block, resulting in distinct trade-off under potential channel impairments and signal reception problems—\textit{i.e.}, \ac{STO} and \ac{SFO}. When $\alpha=2$, the chirp sequence spreads over the whole frequency band in the entire $N$-length block, and, consequently, offers robustness against these impairments and problems, which will be numerically shown in Chapter~\ref{cap:results}.  
+
+%it was shown how an adequate choice of the chirp rate ($\alpha$) can impact the coverage of the symbol block length. Indeed, it was demonstrated that for the Type-IV \ac{OCDM} technique, corresponding to $\alpha = 1$, only half of the symbol block length is effectively occupied. By contrast, the proposed \ac{HS}-\ac{OCDM} technique adopts $\alpha = 2$, ensuring the full utilization of the symbol block length within the time interval. This adjustment enables each subchirp's waveform to span the full symbol block length, potentially improving robustness against channel impairments.
+
+%More generally, other values of the chirp rate result in distinct partial coverage of the time–frequency plane. For instance, lower values of $\alpha$ (\textit{e.g.}, $\alpha < 1$) lead to a compressed occupation and reduced time spreading. Conversely, for greater values (\textit{e.g.}, $1 \leq \alpha < 2$), the frequency sweep extends over a larger portion of the time interval but still fails to fully occupy the symbol block length. 
+
+%-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+\subsection{\textbf{Computational Complexity}}
+% A comparison of computational complexity is best carried out by examining the underlying transforms required for the implementation of both modulation techniques. In this respect, it is important to observe that the Type-IV \ac{OCDM} and the \ac{HS}-\ac{OCDM} techniques rely on the same set of operations, namely the \ac{DFT} (or its fast implementation, the \ac{FFT}) and the \ac{DFnT}. Since both techniques employ these transforms equivalently—differing only in the particular chirp kernels applied—the total number of arithmetic operations involved is identical. A detailed breakdown of these transform-based operations is provided in Appendix A.
+
+% Therefore, the total number of basic operations (multiplications/divisions and sums/subtractions) is driven primarily by the efficient transform implementations. As a baseline, a standard $N$-size \ac{FFT} and its inverse typically require $2N\log_2(N)$ multiplications/divisions and $3N\log_2(N)$ sums/subtractions~\cite{Ribeiro2014}. By accounting for the key stages of the communication system—specifically equalization, direct/inverse \ac{DFT}, and direct/inverse \ac{DFnT} implemented via FFTs—the computational load can be quantified. For either technique, the transmitter and receiver each require $4N \log_2(N) + N$ multiplications/divisions and $6N \log_2(N)$ additions/subtractions. Note that mapping and demapping steps involve data re-indexing, conjugation, and the selection of real/imaginary parts, which incur negligible computational cost. Hence, since the computational complexities are identical, neither Type-IV \ac{OCDM} nor \ac{HS}-\ac{OCDM} offers a distinct advantage over the other in terms of computational load.
+
+% The total number of basic operations (multiplications/divisions and sums/subtractions) of these transforms is the primary driver; as a baseline, a standard $N$-size \acp{FFT}, and its inverse, typically requires $2N\log_2(N)$ multiplications/divisions and $3N\log_2(N)$ sums/subtractions~\cite{Ribeiro2014}. By accounting for the key stages of the communication system—specifically equalization, direct/inverse \ac{DFT}, and direct/inverse \ac{DFnT}—the computational load for both the transmitter and receiver sides can be quantified. For either technique, the transmitter and receiver each require $4N \log_2(N) + N$ multiplications/divisions and $6N \log_2(N)$ additions/subtractions. Note that mapping and demapping steps involve data re-indexing, conjugation, and the selection of real/imaginary parts, which incur negligible computational cost. Hence, since the computational complexities are identical, neither Type-IV \ac{OCDM} nor \ac{HS}-\ac{OCDM} offers a distinct advantage over the other in terms of computational load.
+\begin{figure}[b!]
+  \centering
+  \caption{Computational complexity of the DFnT implementations.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch03/complexity}
+    \label{fig:3complx}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.5cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+A fair comparison of computational complexity is achieved by examining the signal-processing transforms required to implement each chirp-based technique. In this regard, it is important to note that both Type-IV \ac{OCDM} and the proposed \ac{HS}-\ac{OCDM} technique rely on the same building blocks, namely the \ac{DFT} (or its fast implementation, the \ac{FFT}) and the \ac{DFnT}. Indeed, the two multiplexing techniques differ only in the specific chirp kernels employed to construct the \ac{DFnT} operator, while the underlying computational structure remains unchanged. Consequently, both schemes involve the same sequence of transform operations, resulting in the same overall computational complexity. A detailed description of the transform formulations is provided in Appendix~A and Subsection~\ref{subsec:unitary_property}.
+
+%In practice, the computational burden is driven primarily by the implementation strategy chosen for the transforms. One of the approaches exploits the circulant structure of the chirp sequences, allowing the \ac{DFnT} to be decomposed into FFT-based operations, as detailed in Subsection~\ref{subsec:unitary_property}. Using standard FFT complexity models~\cite{Ribeiro2014}, the transmitter requires $4N \log_2(N) + 4N$ real-valued multiplications/divisions and $6N \log_2(N) + 2N$ real-valued additions/subtractions. Similarly, the receiver incurs an identical computational cost for the demodulation process, provided that the channel equalization step is excluded from the comparison. Alternatively, another approach is the direct application of the real-valued \ac{DFnT} matrix, $\boldsymbol{\Upphi}$, imposing a complexity of $N^2$ multiplications and $N(N-1)$ additions. While computationally heavier than the FFT-based approach for large $N$, this real-valued formulation still represents a reduction in complexity by half when compared to the direct use of the complex \ac{DFnT} reported in~\cite{Ouyang2016}.
+
+\corb{In practice, the computational burden is driven primarily by the implementation strategy chosen for the transforms. One of the approaches exploits the circulant structure of the chirp sequences, allowing the \ac{DFnT} to be decomposed into FFT-based operations, as detailed in Subsection~\ref{subsec:unitary_property}. In this decomposition, the signal processing chain involves one FFT and one IFFT operation combined with a diagonal matrix scaling. In particular, the multiplication of a complex-valued diagonal matrix by a complex-valued vector of length $N$ requires $N$ complex multiplications and no complex additions. When expressed in terms of real-valued arithmetic operations, this corresponds to $4N$ real multiplications and $2N$ real additions, bearing in mind that one complex addition equates to two real additions. On the other hand, a radix-2 FFT (or IFFT) of length $N$ requires $2N\log_2 N$ real multiplications/divisions and $3N\log_2 N$ real additions/subtractions~\cite{Ribeiro2014, DUHAMEL1990}. Since both the transmitter and receiver chains involve one FFT and one IFFT operation alongside the diagonal multiplication, both chains incur an identical computational cost, provided that the channel equalization step is excluded from the comparison. Alternatively, another approach is the direct application of the real-valued \ac{DFnT} matrix, $\boldsymbol{\Upphi}$, imposing a complexity of $N^2$ multiplications and $N(N-1)$ additions. While computationally heavier than the FFT-based approach for large $N$, this real-valued formulation still represents a reduction in complexity by half when compared to the direct use of the complex \ac{DFnT} reported in~\cite{Ouyang2016}.}
+
+
+The performance gap between both implementations is illustrated in Figure~\ref{fig:3complx}. It is observed that for $N > 2^5$, the FFT-based decomposition ($\mathbf{F}^\dagger\boldsymbol{\Upgamma}\mathbf{F}$) becomes more efficient than the direct matrix approach ($\boldsymbol{\Upphi}$) for both groups of operations. This advantage becomes increasingly pronounced as $N$ scales. Finally, it is worth noting that the remaining processing steps—such as symbol mapping, demapping, and re-indexing—involve only simple data manipulations and contribute negligibly to the total computational burden. Thus, neither the Type-IV \ac{OCDM} nor the \ac{HS}-\ac{OCDM} techniques provide a distinct advantage over the other in terms of arithmetic operation count.
+
+
+
+% \begin{table}[ht]
+% \centering
+% \caption{Computational complexity for different implementations of the \ac{DFnT}.}
+% \label{tab:complexity_comparison}
+% \resizebox{\columnwidth}{!}{%
+% \begin{tabular}{@{}lcc@{}}
+% \toprule
+% \textbf{Operations} & \textbf{$\boldsymbol{\Upphi}$} & \textbf{$\mathbf{F}^\dagger\boldsymbol{\Upgamma}\mathbf{F}$} \\ \midrule
+% $\times/\div$ & $N^2$ & $4N \log_2(N) + 4N$ \\ \addlinespace
+% $+/-$ & $N(N-1)$ & $6N \log_2(N) + 2N$ \\ \bottomrule
+% \end{tabular}%
+% }
+% \end{table}
+
+% By accounting for the main signal processing blocks at both the transmitter. For either Type-IV \ac{OCDM} or \ac{HS}-\ac{OCDM}, the transmitter and receiver each require approximately $4N\log_2(N) + O(N)$ multiplications/divisions and $6N\log_2(N) + O(N)$ additions/subtractions. Since the transmitted baseband signal vector $\mathbf{x}\in\mathbb{R}^N$, real-valued FFT implementations may be employed, reducing constant factors but not altering the overall order of complexity.
+
+% It is worth noting that the remaining processing steps, such as symbol mapping and demapping, re-indexing, conjugation, and the extraction of real or imaginary components, involve only simple data manipulations and therefore contribute negligibly to the total computational burden. As a result, both Type-IV \ac{OCDM} and \ac{HS}-\ac{OCDM} exhibit identical computational complexity, and neither technique provides a distinct advantage over the other in terms of arithmetic operation count.
+
+% \subsection{\textbf{Computational Complexity}}
+% A comparison of computational complexity is best carried out by examining the underlying transforms required for the implementation of both modulation techniques. In this respect, it is important to observe that the Type-IV \ac{OCDM} and the \ac{HS}-\ac{OCDM} techniques rely on the same set of operations, namely the \ac{DFT} (or its fast implementation, the \ac{FFT}) and the \ac{DFnT}. Since both techniques employ these transforms equivalently—differing only in the particular chirp kernels applied—the total number of arithmetic operations involved is identical.
+
+% The computational load is primarily driven by the implementation strategy chosen for the real-valued \ac{DFnT} kernel, denoted as $\boldsymbol{\Upphi}$. As derived, a direct matrix-vector multiplication (Strategy 1) yields a complexity order of $\mathcal{O}(N^2)$, which becomes prohibitive for large block sizes. In contrast, exploiting the circulant structure of the chirp sequences allows for a fast decomposition (Strategy 2) defined by $\boldsymbol{\Upphi} = \mathbf{F}^\dagger\boldsymbol{\Upgamma}\mathbf{F}$. By utilizing real-valued \ac{FFT} algorithms for the transforms $\mathbf{F}$ and $\mathbf{F}^\dagger$, and exploiting the Hermitian symmetry of the spectral shaping matrix $\boldsymbol{\Upgamma}$, the complexity is significantly reduced to $\mathcal{O}(N \log N)$.
+
+

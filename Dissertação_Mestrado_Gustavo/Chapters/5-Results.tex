@@ -1,0 +1,534 @@
+\chapter{NUMERICAL RESULTS} \label{cap:results}
+This chapter portrays numerical results to substantiate the theoretical discussions provided in Chapters~\ref{cap:HS-OCDM} and~\ref{cap:AN}, with a primary focus on \ac{PLC} systems. In this sense,  Section~\ref{sec:5hs_ocdm} numerically validates the \ac{HS}-\ac{OCDM} technique proposed in Chapter~\ref{cap:HS-OCDM}. The validations are assessed through numerical simulations under \ac{CP}-length violations and \ac{STO}, providing a benchmark against the results reported in~\cite{Dib2020}. Building upon this waveform validation, Section~\ref{sec:5an} extends the analysis to the context of \ac{PLS}. It assesses the robustness of the \ac{CP}-based schemes in the presence of \ac{AN} described in Chapter~\ref{cap:AN}, exploiting the degrees of freedom introduced by the \ac{CP}. Finally, to provide a deeper understanding of the security underlying mechanisms, a statistical analysis of the \ac{CP}-based \ac{AN}, modeled as a random vector, is conducted in Section~\ref{sec:5an_stat}.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{PERFORMANCE OF THE OCDM-BASED TECHNIQUES} \label{sec:5hs_ocdm}
+This section numerically evaluates the performance of the \ac{HS}-\ac{OCDM} technique for baseband data communication, benchmarking it against the Type-IV \ac{OCDM} technique from~\cite{Dib2020}. In this sense, two distinct \ac{PLC} bandwidths are considered: narrowband ($9$–$500$~kHz) and broadband ($1.7$–$86$~MHz). In the broadband case, the employed \ac{PLC} \ac{CIR} is obtained from the dataset collected during the measurement campaign detailed in~\cite{Facina2016}, which features a channel length of $L=256$. As for the narrowband case, the \ac{CIR} follows the model proposed in~\cite{Zim2002} with parameters from~\cite[Annex~D]{nbIEEE2013}, assuming a length of $L=30$. Specifically, the performance is assessed under different degrees of \ac{CP} -length ($L_{\text{cp}}$), to verify the degradation introduced when $L_{\text{cp}} \leq L-1$, and under \ac{STO}  ($\Delta$), to evaluate the system's robustness against time synchronization errors.
+
+The performance evaluation begins with a baseline validation over an \ac{AWGN} channel, where the symbol error probability ($\mathbb{P}_{\text{e}}$) is contrasted with the \ac{SER} as a function of the \ac{SNR}. Subsequently, for the \ac{PLC} scenarios, the analysis focuses on the \ac{SER} only as a function of the average total transmission power ($P_{\text{T}}$), considering the range $P_{\text{T}} \in \left[0,40\right]$~dBm. To this end, Monte Carlo simulations are conducted with the transmission of $10^5$ symbol blocks using a $16$-order quadrature amplitude modulation ($16$-\ac{QAM}) constellation\footnote{Due to the employed mapping strategy that decouples the real and imaginary components of the complex symbols, the performance analysis is analytically equivalent to that of a \mbox{$4$-\ac{PAM}} constellation.} and $N=512$ chirps. For reference, the \ac{SER} results were previously validated using the analytical methodology from~\cite{Moreira2023}, which accurately characterizes system performance under channel impairments by approximating interference as Gaussian. Additionally, a zero-forcing equalizer is employed in the discrete-frequency domain, and a uniform power allocation is considered. Finally, distinct \ac{CP} length configurations are defined for different frequency bands. In the narrowband case, considering a \ac{CIR} length of $L=30$, the \ac{CP} length is $L_{\text{cp}} \in \{7, 14, 30\}$. In the broadband case, given a channel length of $L=256$, the \ac{CP}  length is $L_{\text{cp}} \in \{128, 200, 256\}$.
+
+Regarding the additive noise, the data communication is impaired by either \ac{AWGN} or \ac{ACGN}, where the \ac{AWGN} \ac{PSD} is defined as $S_\text{W}=N_0/2$~dBm/Hz, with $N_0 = -136.8$~dBm/Hz. For the narrowband scenario, the \ac{ACGN} follows the theoretical model described in~\cite{Katayama2006}. Thus, this colored noise model has a \ac{PSD} given by $S_{c_n}(f) = \eta/2 \exp({-\nu |f|}) + S_\text{W}$, where $f$ represents the frequency in Hz, and $S_\text{W}$ refers to the \ac{AWGN} \ac{PSD} defined above. The parameters are set to $\eta = 10^{-15}$ and $\nu = 1.2 \times 10^{-5}$~\cite{Katayama2006}. Conversely, for the broadband case, from~\cite{Coutinho2025, bert, Andreadou}, the \ac{ACGN} follows the parametric PSD model $S_{c_n}(f) = a + b \cdot |f|^c$, with frequency $f$ in MHz. Specifically, the worst-case scenario from~\cite{bert} is assumed, in which the following parameters are adopted: $a = -145$, $b = 53.23$, and $c = -0.337$. 
+
+\begin{figure}[t!]
+  \centering
+  \caption{$\text{SER}\times {\text{SNR}}(\text{dB})$ and $\mathbb{P}_{\text{e}}\times {\text{SNR}}(\text{dB})$ for the Type-IV OCDM and HS-OCDM techniques over an AWGN channel.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/HS_OCDM/ser_ideal}
+    \label{fig:5ser_ideal}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.1cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+The performance analysis begins with the \ac{AWGN} channel model to validate the simulation framework and the analytical derivation. Figure~\ref{fig:5ser_ideal} depicts the simulated \ac{SER} and the theoretical symbol error probability ($\mathbb{P}_{\text{e}}$) as a function of the \ac{SNR} for both \ac{HS}-\ac{OCDM} and Type-IV \ac{OCDM} techniques. As observed, there is perfect agreement between the analytical curves derived based on the Gaussian approximation and the Monte Carlo simulation results using $20$ runs. Furthermore, the performance of the \ac{HS}-\ac{OCDM} technique is identical to that of the Type-IV \ac{OCDM}. Under ideal channel and the presence of \ac{AWGN}, both \ac{OCDM}-based techniques achieve equal performance.
+
+\begin{figure}[ht!]
+  \centering
+  \caption{$\text{SER}\times {P}_{\text{T}}(\text{dBm})$ for the Type-IV OCDM and HS-OCDM techniques over a narrowband PLC channel, when $L_{\text{cp}} \in \{7,14,30\}$ and $\Delta \in \{0,5,10\}$, considering the AWGN model.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/HS_OCDM/ser_OCDM_nb_w}
+    \label{fig:5ser_nb_w}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.1cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[t!]
+  \centering
+  \caption{$\text{SER}\times {P}_{\text{T}}(\text{dBm})$ for the Type-IV OCDM and HS-OCDM techniques over a narrowband PLC channel, when $L_{\text{cp}} \in \{7,14,30\}$ and $\Delta \in \{0,5,10\}$, considering the ACGN narrowband model.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/HS_OCDM/ser_OCDM_nb_c}
+    \label{fig:5ser_nb_c}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.1cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+Proceeding to the performance evaluation over the narrowband \ac{PLC} channel corrupted by \ac{AWGN}, first, Figure~\ref{fig:5ser_nb_w}(a) shows the results for $L_{\text{cp}} = 30$, corresponding to the scenario without \ac{CP} length violation. In the absence of timing misalignment ($\Delta = 0$), \textit{i.e.}, under interference-free conditions, \ac{HS}-\ac{OCDM} and Type-IV \ac{OCDM} techniques exhibit identical performance. As $\Delta$ increases, however, both techniques experience performance degradation, with a more pronounced deterioration observed for the Type-IV \ac{OCDM} technique. For instance, at $P_{\text{T}} = 30$~dBm, \ac{SER} achieved by the \ac{HS}-\ac{OCDM} technique is approximately $8.8\times10^{-5}$ and $1.8\times10^{-3}$ for $\Delta=5$ and $\Delta=10$, respectively, while the Type-IV \ac{OCDM} technique reaches about $3.8\times10^{-4}$ and $4.8\times10^{-3}$ under the same conditions. When a \ac{CP} length violation is introduced, as in Figure~\ref{fig:5ser_nb_w}(b) for $L_{\text{cp}} = 14$, even in the absence of \ac{STO}, both techniques exhibit a performance degradation due to the presence of \ac{ISI}. Nonetheless, the degradation is consistently more pronounced for the Type-IV \ac{OCDM} technique. This relative disadvantage persists as $\Delta$ increases, further evidencing the higher robustness of the proposed \ac{HS}-\ac{OCDM} technique.
+
+Regarding a harsher \ac{CP} length violation, Figure~\ref{fig:5ser_nb_w}(c) shows the results for $L_{\text{cp}} = 7$. The minimum \ac{SER} achieved by the \ac{HS}-\ac{OCDM} technique is approximately $1.6\times10^{-3}$, $6.4\times10^{-4}$, and $1.8\times10^{-3}$ for $\Delta = 0$, $5$, and $10$, respectively; whereas for Type-IV \ac{OCDM} the corresponding values are about $5.7\times10^{-3}$, $3\times10^{-3}$, and $5\times10^{-3}$. These results reveal that a specific timing misalignment can partially mitigate interference caused by an insufficient \ac{CP} length, especially when $\Delta=5$. Overall, the \ac{HS}-\ac{OCDM} technique still outperforms the Type-IV \ac{OCDM} one across all simulated conditions, although the relative performance gain becomes less pronounced as the \ac{CP} violation becomes more severe. 
+
+Figure~\ref{fig:5ser_nb_c} extends this evaluation under \ac{ACGN}, providing a more realistic representation of the narrowband \ac{PLC} environment. Upon inspection, it is observed that the behavioral trends regarding the impact of $L_{\text{cp}}$ and $\Delta$ remain similar to those observed under \ac{AWGN}. Specifically, to yield equivalent \ac{SER} values, it requires a higher total transmission power compared to the \ac{AWGN} case. Indeed, considering $L_{\text{cp}} = 14$ and $\Delta=5$, achieving a \ac{SER} of $10^{-4}$ with \ac{HS}-\ac{OCDM} requires a $P_{\text{T}}$ of approximately $30$~dBm under \ac{AWGN}, whereas $33$~dBm is required under \ac{ACGN}—see Figures~\ref{fig:5ser_nb_w}(b) and~\ref{fig:5ser_nb_c}(b). Nevertheless, \ac{HS}-\ac{OCDM} always retains superiority over Type-IV \ac{OCDM} in the presence of \ac{ACGN}.
+
+Expanding the assessment to the broadband scenario, Figure~\ref{fig:5ser_bb_w} displays the performance analysis considering the \ac{AWGN}. Examining the sufficient \ac{CP} condition ($L_{\text{cp}}=256$) in Figure~\ref{fig:5ser_bb_w}(a), a trend similar to that in the narrowband scenario is observed. In this context, both \ac{HS}-\ac{OCDM} and Type-IV \ac{OCDM} techniques are equivalent under perfect time synchronization ($\Delta = 0$); however, the former offers superior resilience as the timing misalignment increases, particularly for $\Delta=10$, while exhibiting less severe degradation compared to the narrowband case. For instance, when $\Delta = 10$ at $P_{\text{T}} = 30$~dBm, the \ac{HS}-\ac{OCDM} achieves a \ac{SER} of approximately $1.2\times10^{-4}$, whereas the Type-IV reaches about $2.7\times 10^{-4}$.
+
+\begin{figure}[t!]
+  \centering
+  \caption{$\text{SER}\times {P}_{\text{T}}(\text{dBm})$ for the Type-IV OCDM and HS-OCDM techniques over a broadband PLC channel, when $L_{\text{cp}} \in \{128,200,256\}$ and $\Delta \in \{0,5,10\}$, considering the AWGN model.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/HS_OCDM/ser_OCDM_bb_w}
+    \label{fig:5ser_bb_w}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.1cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[ht!]
+  \centering
+  \caption{$\text{SER}\times {P}_{\text{T}}(\text{dBm})$ for the Type-IV OCDM and HS-OCDM techniques over a broadband PLC channel, when $L_{\text{cp}} \in \{128,200,256\}$ and $\Delta \in \{0,5,10\}$, considering the broadband ACGN model.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/HS_OCDM/ser_OCDM_bb_c}
+    \label{fig:5ser_bb_c}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.1cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+The impact of \ac{CP} length violations is depicted in Figures~\ref{fig:5ser_bb_w}(b) and (c) for $L_{\text{cp}}=200$ and $L_{\text{cp}}=128$, respectively. Observe that in these scenarios characterized by \ac{ISI}, as the values of $\Delta$ increase, the advantages of the \ac{HS}-\ac{OCDM} formulation become even more apparent. For a $L_{\text{cp}}=200$, in Figure~\ref{fig:5ser_bb_w}(b), the achieved minimum \acp{SER} is consistently lower than in the narrowband case. Regarding a harsher violation shown in Figure~\ref{fig:5ser_bb_w}(c) ($L_{\text{cp}}=128$), unlike the narrowband case where specific time misalignments occasionally mitigated interference, here the degradation is consistent, albeit with a lower gap between the results. For instance, at $P_{\text{T}} = 35$~dBm, \ac{HS}-\ac{OCDM} yields \acp{SER} of approximately $1.2\times10^{-3}$, $1.5\times10^{-3}$, and $1.8\times10^{-3}$ for $\Delta = 0$, $5$, and $10$, respectively. In contrast, the Type-IV \ac{OCDM} exhibits higher \acp{SER}, with corresponding values of about $1.9\times10^{-3}$, $2.3\times10^{-3}$, and $2.8\times10^{-3}$.
+
+Finally, Figure~\ref{fig:5ser_bb_c} shows the performance analysis when the \ac{ACGN} model is considered. Although the behavioral trends regarding the impact of $L_{\text{cp}}$ and $\Delta$ remain consistent with the \ac{AWGN} case, the colored noise introduces a power penalty. Notably, this energy efficiency loss is more pronounced than in the narrowband scenario, requiring higher $P_{\text{T}}$ levels to achieve a target SER. Indeed, for the \ac{HS}-\ac{OCDM} technique, considering $L_{\text{cp}} = 200$ and $\Delta=5$, to achieve a \ac{SER} of $10^{-4}$ requires a $P_{\text{T}}$ of approximately $21$ and $27$~dBm for \ac{AWGN} and \ac{ACGN}, respectively. In this regard, another distinction regarding the \ac{AWGN} baseline is that the performance deterioration caused by the interferences becomes evident only at higher values of $P_{\text{T}}$.
+
+
+Overall, unlike the Type-IV \ac{OCDM} technique, the \ac{HS}-\ac{OCDM} technique employs chirps that occupy the entire $N$-length block duration, and, consequently, the full temporal spreading of chirps through each symbol block improves robustness against problems at the signal reception. Having shown the inherent robustness of the \ac{HS}-\ac{OCDM} technique, Section~\ref{sec:5an} pays attention to numerical results and corresponding analyses when \ac{AN} injection is applied to the \ac{OCDM} technique.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{PERFORMANCE OF THE CP-BASED TECHNIQUES UNDER ARTIFICIAL NOISE INJECTION} \label{sec:5an}
+
+This section evaluates the effectiveness of the \ac{AN} injection, designed based on the degrees of freedom introduced by the \ac{CP}, in both narrow- and broadband-\ac{PLC} systems under potential threats from a \ac{PLC} eavesdropper. Particularly, the most threatening scenario, where the eavesdropper is near the legitimate transmitter~\cite{Filomeno2023}, is considered. \corb{In this configuration, the eavesdropper benefits from lower channel attenuation and high channel correlation, inherently achieving a superior reception quality compared to the legitimate link.} The performance analysis evaluates the \ac{SER} of Bob and Eve as a function of the total transmission power ($P_{\mathrm{T}}$). While the primary focus is on the \ac{OCDM}-based techniques, comparisons with the HS-\ac{OFDM} and the \ac{SC-CP} techniques are also included. To capture the practical impact of the different spreading properties of these waveforms, particularly under imperfect conditions, the analysis focuses on the \ac{SER}, as it quantifies the effect of \ac{AN} across the considered techniques in a useful perspective from the digital communication point of view. 
+
+To accurately emulate an environment for carrying out numerical simulations, specific channel modeling considerations are required for both frequency bands. For the broadband case, the \acp{CIR} for both the legitimate (Alice-Bob) and eavesdropper (Alice-Eve) links are obtained from a measurement campaign conducted in Brazilian residences, as detailed in~\cite{Facina2016}; specifically, case $\#3$ is adopted. Regarding the narrowband case, the \acp{CIR} for the Alice-Bob and Alice-Eve links are generated according to the channel model described in Section~\ref{sec:5hs_ocdm}. However, since the synthetic generation yields independent realizations, it fails to capture the physical reality of the \ac{PLC} wiretap channel, which assumes a shared medium. To address this, spatial correlation among the links is synthesized using the strategy introduced in~\cite{Camponogara2019}. This approach cascades a common \ac{CIR} (shared by both links) with the independent \ac{CIR} of the users' channel branches. Moreover, to emulate the scenario in which the eavesdropper is closer to the source than the legitimate receiver, a $9$~dB gain is applied to the wiretap link. The theoretical derivation connecting this gain to the physical distance reduction is provided in Appendix~\ref{App_nb_wir}.
+
+Consistent with Section~\ref{sec:5hs_ocdm}, simulations assume a block length of $N=512$, \mbox{$16$-\ac{QAM}}, and zero-forcing equalization at the discrete-frequency domain; however, the total transmission power $P_{\mathrm{T}} \in \left[0,40\right]$~dBm is now distributed such that \mbox{$P_{\mathbf{{x}}} = (1-\rho) P_{\mathrm{T}}$} and \mbox{$P_{\mathbf{{a}}} = \rho P_{\mathrm{T}}$}, where $\rho \in [0,1]$ represents the power allocation factor for the \ac{AN}. Additionally, a uniform power allocation across subcarriers is assumed, \textit{i.e.}, $\boldsymbol{\Lambda}_{\sigma^2_\text{x}} = \mathbf{I}_NP_{\mathbf{x}}$. Regarding channel impairments, the \ac{ACGN} models and parameters for both frequency bands remain consistent with those discussed in Section~\ref{sec:5hs_ocdm}. Specifically, impairments related to \ac{CP} length violation and \ac{STO} are also introduced, with the timing misalignment $\Delta \in \{0, 5, 10\}$. However, to evaluate the presence of \ac{AN}, specific \ac{CP} length configurations are selected based on the application type. For the narrowband application, the channel length is $L=40$ and the \ac{CP} length is $L_{\text{cp}} \in \{9, 18, 40\}$. On the other hand, for the broadband application, the channel length is $L=256$ and the \ac{CP} length is $L_{\text{cp}} \in \{128, 200, 256\}$.
+% \begin{figure}[b!]
+%   \centering
+%   \caption{Theoretical equivalence between signal gain advantage and relative distance derived from the path loss attenuation profile.}
+%   \setlength{\figureheight}{4cm}
+%   \setlength{\figurewidth}{\linewidth}
+%   \input{Figures/Ch05/NB_channel/gain_dist}
+%     \label{fig:5acgn_dist}
+%     \begin{minipage}[h]{16cm}
+%         \small
+%         \vspace{0.1cm}
+%         \hspace{0.1cm}Source: Personal collection.
+%     \end{minipage}
+% \end{figure}
+
+% Furthermore, for the narrowband scenario, to emulate the adopted scenario in which the eavesdropper is near the legitimate transmitter, \textit{i.e.}, where Eve is located less than half the distance between Alice and Bob~\cite{Facina2016, Camponogara2021, Camponogara2021_2}, a gain calibration procedure is applied to the wiretap link. Since the channel model~\cite{Zim2002} relies on a frequency-dependent attenuation term given by
+% \begin{equation}
+% A(f, d) = e^{-(a_0 + a_1 f^k)d},\label{eq:attenuation}
+% \end{equation}
+% where $f$ denotes the frequency in Hz, $d$ is a Gaussian random variable representing the link length with a mean of $10^3$ and a standard deviation of $400$, $a_0 = 10^{-3}$, $a_1=2.5\times10^{-9}$, and $k = 1$, according to~\cite[Annex~D]{nbIEEE2013}, the path loss is exponentially related to the distance. Consequently, imposing an average channel gain advantage on Eve's link is mathematically equivalent to reducing the length of the transmission line connecting her to the source. 
+
+% Based on this formulation, the theoretical correspondence between the imposed gain advantage and the physical distance is depicted in Figure~\ref{fig:5acgn_dist}. This relationship is evaluated at the center frequency of $250$~kHz, considering the mean attenuation parameters. Specifically, the analysis reveals that to satisfy the adopted proximity condition, the required gain advantage lies within the range of $7.06$~dB to $14.11$~dB. Furthermore, to validate the impact of these gain offsets under the random nature of the model, Figure~\ref{fig:5ecdf} presents the \ac{CDF} of the absolute distances for Bob and Eve considering advantages of $3$, $6$, and $9$~dB. The curves demonstrate that while a $3$~dB advantage results in a moderate displacement relative to the legitimate user, a $9$~dB advantage significantly shifts the probability distribution toward the transmitter. Therefore, to emulate a setup where the eavesdropper is in closer proximity to the source, a $9$~dB gain advantage is adopted for the subsequent performance analysis.
+
+% \begin{figure}[t!]
+%   \centering
+%   \caption{Cumulative distribution function of the distance from the transmitter for Bob and Eve under different gain advantages derived from the path loss attenuation profile.}
+%   \setlength{\figureheight}{4cm}
+%   \setlength{\figurewidth}{\linewidth}
+%   \input{Figures/Ch05/NB_channel/ecdf_dist}
+%     \label{fig:5ecdf}
+%     \begin{minipage}[h]{16cm}
+%         \small
+%         \vspace{0.1cm}
+%         \hspace{0.1cm}Source: Personal collection.
+%     \end{minipage}
+% \end{figure}
+
+
+
+%---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Considering the narrowband \ac{PLC} channel, Figure~\ref{fig:nb_40_an} depicts the \ac{SER} of Bob and Eve considering different values of $\rho$ when a sufficient \ac{CP} length (\textit{i.e.},  $L_\text{cp}=40$) is considered. Note that subfigures (a)-(d) depict the scenario with perfect time synchronization ($\Delta=0$) for \ac{HS}-\ac{OCDM}, Type-IV \ac{OCDM}, \ac{HS}-\ac{OFDM}, and \ac{SC-CP}, respectively. Initially, in this interference-free scenario, Eve's \ac{SER} consistently outperforms Bob's across all techniques in the absence of the \ac{AN} vector ($\rho=0$), reflecting her closer proximity to Alice. It is worth noting that, under this ideal condition, Type-IV \ac{OCDM} exhibits performance metrics virtually identical to \ac{HS}-\ac{OCDM}. However, the injection of the \ac{AN} vector successfully bridges this gap, albeit at the cost of performance loss for Bob. Specifically, with $\rho = 0.3$, Bob's \ac{SER} surpasses Eve's performance for $P_{\mathrm{T}} \geq 20$~dBm for both chirp-based techniques (\ac{HS}-\ac{OCDM} and Type-IV), whereas this crossing point occurs at $P_{\mathrm{T}} \geq 15$~dBm for \ac{HS}-\ac{OFDM} and $P_{\mathrm{T}} > 20$~dBm for \ac{SC-CP}. Increasing $\rho$ to $0.9$ shifts these thresholds to lower power levels. Furthermore, the impact of \ac{STO} under sufficient \ac{CP} is illustrated in subfigures (e) through (l). In the presence of \ac{STO} alone, the performance deteriorates significantly. However, the injection of the \ac{AN} vector enables Bob to achieve a performance equivalent to, or even slightly better than, Eve's for the \ac{HS}-\ac{OCDM}, Type-IV, and \ac{HS}-\ac{OFDM} techniques. For instance, with $\rho=0.3$ and $\Delta=5$, Bob achieves a performance comparable to Eve's. Yet, at $\rho=0.9$, the performances become practically indistinguishable, with both links exhibiting poor reliability. As for \ac{SC-CP} at $\Delta=5$, Bob's performance only matches Eve's at high power levels, while for $\Delta=10$, Eve's \ac{SER} remains consistently lower than Bob's across the entire power range. Consequently, while \ac{HS}-\ac{OFDM} secures the link at the lowest power levels, the \ac{OCDM}-based techniques prove to be significantly less sensitive to the \ac{AN} vector injection than \ac{SC-CP}. Indeed, despite performing similarly to \ac{SC-CP} without the \ac{AN} vector, the \ac{HS}-\ac{OCDM} and Type-IV techniques maintain higher reliability as the \ac{AN} power increases.
+
+Proceeding to the analysis under channel impairments caused by \ac{CP} length violation, Figures~\ref{fig:nb_18_an} and~\ref{fig:nb_9_an} show the performance for $L_{\text{cp}}=18$ and $L_{\text{cp}}=9$, respectively. For $\rho=0$, despite the presence of \ac{ISI}, Eve maintains a performance advantage in most scenarios. Nevertheless, Bob's \ac{SER} approaches or even exceeds Eve's performance in high-power regimes in specific  
+\clearpage
+\begin{landscape} 
+    \begin{figure}[p] 
+        \centering
+        \vspace{-2cm}
+        \caption{SER $\times$ $P_{\text{T}}$ for distinct CP-based techniques under the  AN injection over a narrowband PLC channel, when $L_{\text{cp}} = 40$, $\Delta \in \{0,5,10\}$, and $\rho \in \{0,0.3,0.9\}$.}
+        \label{fig:nb_40_an}
+        \input{Figures/Ch05/AN/LCP_40_NB}   
+        \begin{minipage}[h]{23cm} 
+            \small
+            Source: Personal collection.
+        \end{minipage}
+    \end{figure}
+\end{landscape}
+
+\begin{landscape} 
+    \begin{figure}[p] 
+        \centering
+        \vspace{-2cm}
+        \caption{SER $\times$ $P_{\text{T}}$ for distinct CP-based techniques under the  AN injection over a narrowband PLC channel, when $L_{\text{cp}} = 18$, $\Delta \in \{0,5,10\}$, and $\rho \in \{0,0.3,0.9\}$.}
+        \label{fig:nb_18_an}
+        \input{Figures/Ch05/AN/LCP_18_NB}   
+        \begin{minipage}[h]{23cm} 
+            \small
+            Source: Personal collection.
+        \end{minipage}
+    \end{figure}
+\end{landscape}
+
+\begin{landscape} 
+    \begin{figure}[p] 
+        \centering
+        \vspace{-2cm}
+        \caption{SER $\times$ $P_{\text{T}}$ for distinct CP-based techniques under the  AN injection over a narrowband PLC channel, when $L_{\text{cp}} = 9$, $\Delta \in \{0,5,10\}$, and $\rho \in \{0,0.3,0.9\}$.}
+        \label{fig:nb_9_an}
+        \input{Figures/Ch05/AN/LCP_9_NB}   
+        \begin{minipage}[h]{23cm} 
+            \small
+            Source: Personal collection.
+        \end{minipage}
+    \end{figure}
+\end{landscape}
+\clearpage
+\noindent cases for the \ac{HS}-\ac{OCDM} and \ac{SC-CP} techniques. In terms of technique comparison, \ac{HS}-\ac{OCDM} generally achieves the lowest final \ac{SER} values, followed by Type-IV \ac{OCDM}, and \ac{SC-CP} exhibiting the worst performance in most cases. 
+Focusing on the \ac{AN} injection under \ac{CP} length violation only—as observed in subfigures (a) through (d)—the performance advantage shifts to the legitimate receiver despite the performance loss due to \ac{ISI}. 
+The Type-IV \ac{OCDM} behaves similarly to \ac{HS}-\ac{OCDM} for $\rho=0.3$; however, for $\rho=0.9$, it requires higher power to establish a security margin, specifically $P_{\mathrm{T}} > 25$~dBm for $L_{\text{cp}}=18$ and $P_{\mathrm{T}} > 20$~dBm for $L_{\text{cp}}=9$, achieving a slightly worse \ac{SER} than \ac{HS}-\ac{OCDM} offers. Regarding \ac{HS}-\ac{OFDM}, Bob's \ac{SER} becomes lower than Eve's for $P_{\mathrm{T}} > 15$~dBm if $\rho=0.3$ and for $P_{\mathrm{T}} > 10$~dBm if $\rho=0.9$. For \ac{SC-CP}, the crossing points occur at significantly higher power levels, ranging from $25$ to $30$~dBm. 
+Finally, when both impairments are considered simultaneously (\ac{ISI} plus \ac{STO}), as depicted in subfigures (e) through (l), the behavior described in Figure~\ref{fig:nb_40_an} for \ac{STO} alone is maintained for all techniques but slightly worse. Therefore, the impairments alone fail to provide a security advantage and, in some scenarios, render the \ac{AN} vector injection strategy counterproductive in certain scenarios. Crucially, the comparison between the chirp-based schemes highlights that the \ac{HS}-\ac{OCDM} formulation offers superior resilience and lower error floors under these conditions.
+
+%---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Shifting the analysis to the broadband case, Figure~\ref{fig:bb_256_an} illustrates the \ac{SER} of Bob and Eve considering different values of $\rho$. In this figure, which assumes a sufficient \ac{CP}  length ($L_{\text{cp}}=256$), subfigures (a)-(d) depict the scenario with perfect time synchronization ($\Delta=0$) for \ac{HS}-\ac{OCDM}, Type-IV \ac{OCDM}, \ac{HS}-\ac{OFDM}, and \ac{SC-CP}, respectively. In these subfigures, representing the scenario with sufficient \ac{CP} length and no \ac{STO}, a trend similar to that in the narrowband case is observed. Specifically, Eve's \ac{SER} is naturally lower than Bob’s for all techniques when no power is allocated to the \ac{AN} vector ($\rho = 0$). In this ideal condition, Type-IV \ac{OCDM} performs identically to \ac{HS}-\ac{OCDM}. However, as the \ac{AN} vector power increases, Eve’s \ac{SER} is severely impacted, becoming higher than Bob's around $P_{\mathrm{T}} > 2$~dBm if $\rho = 0.3$, and for all values of $P_{\mathrm{T}}$ if $\rho = 0.9$ regarding the \ac{HS}-\ac{OFDM} technique. In comparison, for the \ac{OCDM}-based techniques and \ac{SC-CP}, these crossing points with $\rho=0.3$ occur at higher thresholds of $P_{\mathrm{T}} \geq 10$~dBm and approximately $P_{\mathrm{T}} > 11$~dBm, respectively. With $\rho=0.9$, these thresholds reduce to approximately $P_{\mathrm{T}} \geq 5$~dBm. However, the scenario deteriorates drastically when \ac{STO} is introduced, as shown in subfigures (e) through (l). For \ac{HS}-\ac{OFDM}, although the performance is poor, Bob maintains an edge over Eve for $\Delta=5$, which narrows to an equivalent performance at $\Delta=10$ for $\rho=0.3$. Conversely, regarding \ac{HS}-\ac{OCDM}, Type-IV \ac{OCDM}, and \ac{SC-CP} techniques, the observations are equivalent. Specifically, for $\rho=0.9$—regardless of the values of $\Delta$—and for $\rho=0.3$ with $\Delta=5$, the performances are generally poor and comparable to Eve's. However, at $\Delta=10$ with $\rho=0.3$, Eve’s performance becomes consistently better than Bob's despite the \ac{AN} vector injection. Furthermore, across these results, it is noted that \ac{SC-CP} yields marginally worse results than Type-IV \ac{OCDM}, which in turn is slightly inferior to the \ac{HS}-\ac{OCDM}. Therefore, under interference-free conditions, the \ac{AN} vector injection effectively enhances security across all techniques. %\textcolor{red}{with \ac{HS}-\ac{OFDM} offering better performance than Eve at lower transmission power}.
+
+To assess the techniques' robustness against channel impairments in the broadband scenario, Figures~\ref{fig:bb_200_an} and~\ref{fig:bb_128_an} illustrate the performance under \ac{CP} length violations and timing misalignment. For $\rho=0$, unlike the narrowband case, Eve maintains a substantial performance advantage across the entire power range regardless of the \ac{ISI} or synchronization errors for all techniques. Regarding comparative performance under these impairments, \ac{HS}-\ac{OCDM} generally achieves the lowest \ac{SER}. In contrast, \ac{HS}-\ac{OFDM} exhibits the highest error floors in most instances, followed by Type-IV \ac{OCDM}—which performs slightly worse than \ac{HS}-\ac{OCDM}—and \ac{SC-CP}. When the \ac{AN} vector is injected under \ac{CP} length violation only, where $\Delta=0$ in subfigures (a) through (d), \ac{HS}-\ac{OFDM} exhibits the most robust behavior, securing the link across all simulated power values for both $\rho=0.3$ and $\rho=0.9$. For Type-IV \ac{OCDM}, the points where Bob outperforms Eve occur at slightly higher power levels compared to \ac{HS}-\ac{OCDM} for both $\rho=0.3$ and $\rho=0.9$. Specifically for \ac{HS}-\ac{OCDM} and \ac{SC-CP}, these crossing points occur approximately at $P_{\mathrm{T}} > 9$~dBm and $P_{\mathrm{T}} > 10$~dBm for $\rho=0.3$, respectively, reducing to $P_{\mathrm{T}} \geq 5$~dBm for $\rho=0.9$. Furthermore, under the specific condition for \ac{HS}-\ac{OFDM} shown in subfigure (c), Eve's performance with $\rho=0.3$ is slightly worse than Bob's with $\rho=0.9$ in most of the $P_{\mathrm{T}}$ range. Finally, when \ac{STO} is introduced alongside \ac{ISI}, as shown in subfigures (e) through (l), the behavior is practically equivalent to that observed in the sufficient \ac{CP} case (Figure~\ref{fig:bb_256_an}) with \ac{STO} only. Therefore, the physical impairments limit the reliability of the \ac{AN} vector injection strategy, with the \ac{OCDM}-based techniques and \ac{SC-CP} particularly vulnerable to severe time synchronization errors.
+
+
+Overall, the obtained results indicate that the effectiveness of the \ac{AN} injection strategy is governed by the interplay between the adopted waveform and the prevailing channel impairments. The \ac{HS}-\ac{OFDM} scheme establishes a security margin at the lowest transmit power levels in both frequency bands, and the \ac{AN} vector exhibits the highest efficiency with this technique in scenarios characterized by moderate dispersion and adequate synchronization.
+Conversely, \ac{HS}-\ac{OCDM} is shown to be more resilient than \ac{SC-CP} and to provide a clear performance advantage over Type-IV \ac{OCDM}, particularly in the narrowband regime. Notably, under synchronization errors, the \ac{SC-CP} results reveal that certain values of \ac{STO} may inadvertently benefit Eve by partially mitigating the artificial interference introduced by the \ac{AN} vector—an effect that is also observed for \ac{OCDM}-based techniques in the broadband scenario under severe timing misalignment.
+Overall, while \ac{HS}-\ac{OFDM} offers superior \ac{AN} efficiency under favorable synchronization conditions, \ac{HS}-\ac{OCDM} emerges as the most robust alternative under harsh channel conditions, consistently outperforming the Type-IV \ac{OCDM}.
+
+
+
+
+
+% \begin{figure}[p]
+%   \centering
+%   \caption{SER $\times$ $P_{\text{T}}$ for the \ac{HS}-\ac{OCDM} technique under the  AN injection over a narrowband PLC channel, when $L_{\text{cp}} \in \{9,18,40\}$, $\Delta \in \{0,5,10\}$, and $\rho \in \{0,0.3,0.9\}$.}
+%   \setlength{\figureheight}{4cm}
+%   \setlength{\figurewidth}{\linewidth}
+%   \input{Figures/Ch05/AN/OCDM_AN_NB}
+%     \label{fig:5ocdm_an_nb}
+%     \begin{minipage}[h]{16cm}
+%         \small
+%         \vspace{0.1cm}
+%         \hspace{0.1cm}Source: Personal collection.
+%     \end{minipage}
+% \end{figure}
+
+% \begin{figure}[p]
+%   \centering
+%   \caption{SER $\times$ $P_{\text{T}}$ for the HS-OFDM technique under the  AN injection over a narrowband PLC channel, when $L_{\text{cp}} \in \{9,18,40\}$, $\Delta \in \{0,5,10\}$, and $\rho \in \{0,0.3,0.9\}$.}
+%   \setlength{\figureheight}{4cm}
+%   \setlength{\figurewidth}{\linewidth}
+%   \input{Figures/Ch05/AN/OFDM_AN_NB}
+%     \label{fig:5ofdm_an_nb}
+%     \begin{minipage}[h]{16cm}
+%         \small
+%         \vspace{0.1cm}
+%         \hspace{0.1cm}Source: Personal collection.
+%     \end{minipage}
+% \end{figure}
+
+% \begin{figure}[b!]
+%   \centering
+%   \caption{SER $\times$ $P_{\text{T}}$ for the SC-CP technique under the  AN injection over a narrowband PLC channel, when $L_{\text{cp}} \in \{9,18,40\}$, $\Delta \in \{0,5,10\}$, and $\rho \in \{0,0.3,0.9\}$.}
+%   \setlength{\figureheight}{4cm}
+%   \setlength{\figurewidth}{\linewidth}
+%   \input{Figures/Ch05/AN/SCCP_AN_NB}
+%     \label{fig:5sccp_an_nb}
+%     \begin{minipage}[h]{16cm}
+%         \small
+%         \vspace{0.1cm}
+%         \hspace{0.1cm}Source: Personal collection.
+%     \end{minipage}
+% \end{figure}
+
+\begin{landscape} 
+    \begin{figure}[p] 
+        \centering
+        \vspace{-2cm}
+        \caption{SER $\times$ $P_{\text{T}}$ for distinct CP-based techniques under the  AN injection over a broadband PLC channel, when $L_{\text{cp}} = 256$, $\Delta \in \{0,5,10\}$, and $\rho \in \{0,0.3,0.9\}$.}
+        \label{fig:bb_256_an}
+        \input{Figures/Ch05/AN/LCP_256_BB}   
+        \begin{minipage}[h]{23cm} 
+            \small
+            Source: Personal collection.
+        \end{minipage}
+    \end{figure}
+\end{landscape}
+
+\begin{landscape} 
+    \begin{figure}[p] 
+        \centering
+        \vspace{-2cm}
+        \caption{SER $\times$ $P_{\text{T}}$ for distinct CP-based techniques under the  AN injection over a broadband PLC channel, when $L_{\text{cp}} = 200$, $\Delta \in \{0,5,10\}$, and $\rho \in \{0,0.3,0.9\}$.}
+        \label{fig:bb_200_an}
+        \input{Figures/Ch05/AN/LCP_200_BB}   
+        \begin{minipage}[h]{23cm} 
+            \small
+            Source: Personal collection.
+        \end{minipage}
+    \end{figure}
+\end{landscape}
+
+\begin{landscape} 
+    \begin{figure}[p] 
+        \centering
+        \vspace{-2cm}
+        \caption{SER $\times$ $P_{\text{T}}$ for distinct CP-based techniques under the  AN injection over a broadband PLC channel, when $L_{\text{cp}} = 128$, $\Delta \in \{0,5,10\}$, and $\rho \in \{0,0.3,0.9\}$.}
+        \label{fig:bb_128_an}
+        \input{Figures/Ch05/AN/LCP_128_BB}   
+        \begin{minipage}[h]{23cm} 
+            \small
+            Source: Personal collection.
+        \end{minipage}
+    \end{figure}
+\end{landscape}
+
+% \begin{figure}[ht]
+%   \centering
+%   \caption{SER $\times$ $P_{\text{T}}$ for the \ac{HS}-\ac{OCDM} technique under the  AN injection over a broadband PLC channel, when $L_{\text{cp}} \in \{128,200,256\}$, $\Delta \in \{0,5,10\}$, and $\rho \in \{0,0.3,0.9\}$.}
+%   \setlength{\figureheight}{4cm}
+%   \setlength{\figurewidth}{\linewidth}
+%   \input{Figures/Ch05/AN/OCDM_AN}
+%     \label{fig:5ocdm_an}
+%     \begin{minipage}[h]{16cm}
+%         \small
+%         \vspace{0.1cm}
+%         \hspace{0.1cm}Source: Personal collection.
+%     \end{minipage}
+% \end{figure}
+
+% \begin{figure}[ht]
+%   \centering
+%   \caption{SER $\times$ $P_{\text{T}}$ for the HS-OFDM technique under the  AN injection over a broadband PLC channel, when $L_{\text{cp}} \in \{128,200,256\}$, $\Delta \in \{0,5,10\}$, and $\rho \in \{0,0.3,0.9\}$.}
+%   \setlength{\figureheight}{4cm}
+%   \setlength{\figurewidth}{\linewidth}
+%   \input{Figures/Ch05/AN/OFDM_AN}
+%     \label{fig:5ofdm_an}
+%     \begin{minipage}[h]{16cm}
+%         \small
+%         \vspace{0.1cm}
+%         \hspace{0.1cm}Source: Personal collection.
+%     \end{minipage}
+% \end{figure}
+
+% \begin{figure}[ht]
+%   \centering
+%   \caption{SER $\times$ $P_{\text{T}}$ for the SC-CP technique under the  AN injection over a broadband PLC channel, when $L_{\text{cp}} \in \{128,200,256\}$, $\Delta \in \{0,5,10\}$, and $\rho \in \{0,0.3,0.9\}$. (IT'S HERE ONLY FOR TEST)}
+%   \setlength{\figureheight}{4cm}
+%   \setlength{\figurewidth}{\linewidth}
+%   \input{Figures/Ch05/AN/SCCP_AN}
+%     \label{fig:5sccp_an}
+%     \begin{minipage}[h]{16cm}
+%         \small
+%         \vspace{0.1cm}
+%         \hspace{0.1cm}Source: Personal collection.
+%     \end{minipage}
+% \end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\clearpage
+\begin{figure}[b!]
+  \centering
+  \caption{Expectation of the transmitted AN vector for the narrow- and broadband PLC channels, computed with varying $N_\text{S}$ and evaluated for $N_{\mathrm{cp}} = 256$. Here $\mu_{\text{a},m}$ represents the $m^\mathrm{th}$ element of $\boldsymbol{\mu}_\text{a}$.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/Statistic/alice_mean256}
+    \label{fig:5Alice_mean256}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.1cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+\section{STATISTICAL ANALYSIS OF THE CP-BASED ARTIFICIAL NOISE} \label{sec:5an_stat}
+This section numerically evaluates and analyzes the expectation and autocorrelation matrix of the \ac{AN} vector generated by Alice and received by Eve and Bob. The discussion is organized into separate subsections to address two distinct scenarios: The \ac{AN} vector generated at the transmitter and the received noise vector observed by Eve. From the eavesdropper's standpoint, this latter component corresponds to the portion of the \ac{AN} vector that propagates through the wiretap channel and reaches her receiver. To maintain consistency with the performance analysis in Section~\ref{sec:5an}, the same narrowband and broadband \ac{PLC} channel configurations (including the specific datasets and correlation models) are employed here.
+
+For the statistical analysis, $N_\text{S}$ independent and identically distributed realizations of the \ac{AN} vector are considered, with $N_\text{S} \in\{10^4,10^6\}$, \mbox{$N=1024$}, and \mbox{$N_{\text{cp}} \in \{256,512\}$}. The expectation vector and autocorrelation matrix for the the \ac{AN} vector are computed based on \eqref{eq:expectation} and \eqref{eq:autocorrelation} using stochastic approximation, respectively, while for the \ac{AN} vector received by Eve, the stochastic approximation is applied to \eqref{eq:Eveexpectation} and \eqref{eq:4Rzz}. %\corr{These statistics are obtained using conventional unbiased sample mean and covariance estimators over the $N_\text{S}$ realizations of the \ac{AN} vector}.
+%#####################################################################################################################################################################################################################
+\begin{figure}[t!]
+  \centering
+  \caption{Expectation of the AN vector for the narrow- and broadband PLC channels, computed with varying $N_\text{S}$ and evaluated for $N_{\mathrm{cp}} = 512$. Note that $\mu_{\text{a},m}$ denotes the $m^\mathrm{th}$ element of $\boldsymbol{\mu}_\text{a}$.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/Statistic/alice_mean512}
+    \label{fig:5Alice_mean512}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.1cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+\subsection{\textbf{Transmitter Side}}
+Figures~\ref{fig:5Alice_mean256} and~\ref{fig:5Alice_mean512} illustrate the elements of the vector $\boldsymbol{\mu}_\text{a}$, which is an unbiased estimate of the expectation vector for $N_\text{S} = 10^{4}$ and $N_\text{S} = 10^{6}$, with cyclic prefix lengths of $L_{\text{cp}} = 256$ and $L_{\text{cp}} = 512$, respectively. Specifically, subfigures (a) correspond to the narrowband \ac{PLC} channel, while subfigures (b) exhibits the results for the broadband \ac{PLC} channel. In both narrowband and broadband \ac{PLC} channels, the expectation vector exhibits non‑zero values throughout the \ac{CP} block duration, especially for $N_\text{S} = 10^{4}$. This behavior is particularly more prominent in the narrowband scenario because its \ac{CIR} concentrates energy into a few highly correlated \ac{CP} elements. Consequently, a larger number of realizations is required to average out these statistical dependencies than for the diffuse multipath profile of the broadband \ac{PLC} channel, a distinction further highlighted by the use of a modeled versus a measured \ac{CIR}. For $N_\text{S} = 10^{6}$, although a small deviation persists within the \ac{CP} block duration, the expectation vector converges much closer to zero for all elements of the \ac{AN} vector for both narrowband and broadband \ac{PLC} channels.
+
+\begin{figure}[t!]
+  \centering
+  \caption{Variance of the AN vector for the narrow and broadband PLC channels, computed over $N_\text{S} = 10^{6}$ and evaluated under different values of $N_{\mathrm{cp}}$. In this figure, $\sigma_{\text{a},m}^2$ denotes the $m^\mathrm{th}$ element of the vector $\boldsymbol{\sigma}_\textbf{a}^2$.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/Statistic/alice_variance}
+    \label{fig:5Alice_variance}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.1cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[b!]
+    \centering
+    \caption{Heatmap of the correlation matrix of the transmitted AN vector for the narrow- and broadband PLC channels, considering $N_{\mathrm{cp}} = 256$.}
+    \includegraphics[width=\linewidth]{Figures/Ch05/Statistic/alice_mcorr_256.png}
+    \label{fig:mcor256}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.1cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+The difference between the results for $N_\text{S} = 10^{4}$ and $N_\text{S} = 10^{6}$ indicates that, although the \ac{AN} vector is theoretically modeled as a zero-mean \ac{AN} vector, its behavior, in practice, is not easy to observe. To better visualize this behavior, Figure~\ref{fig:5Alice_variance} depicts the variance profile of the transmitted \ac{AN} vector. 
+Note that the variance of the \ac{AN} vector is higher throughout the \ac{CP} block duration for all investigated cases and types of \ac{PLC} channels. In particular, this variance disparity indicates a significant variation in the energy distribution across the \ac{AN} vector, which also contributes to its high \ac{PAPR}, as previously noted in~\cite {Yang2021}.
+
+Regarding the autocorrelation matrix, the analysis is performed for $N_\text{S} = 10^6$. Figures~\ref{fig:mcor256} and~\ref{fig:mcor512} show the heatmaps of the correlation matrices for \mbox{$N_{\mathrm{cp}} = 256$} and \mbox{$N_{\mathrm{cp}} = 512$}, considering both narrowband and broadband \ac{PLC} channels. For the narrowband \ac{PLC} channel, Figure~\ref{fig:mcor256}(a) shows that the autocorrelation matrix remains identically zero for all lags within the \ac{CP} block duration, but, beyond this region, off-diagonal elements exhibit cyclic alternations between low and high correlation values. A similar behavior is observed in Figure~\ref{fig:mcor512}(a) for the longer \ac{CP} ($N_{\mathrm{cp}} = 512$), with an extended initial zero-correlation region corresponding to the increased \ac{CP} block duration. Turning to the broadband \ac{PLC} channel, displayed in Figures~\ref{fig:mcor256}(b) and~\ref{fig:mcor512}(b), the zero-correlation region is less distinct, though still visible for \mbox{$N_{\mathrm{cp}} = 512$} as seen in Figure~\ref{fig:mcor512}(b). Notably, although less visually apparent, both autocorrelation matrices for broadband \ac{PLC} channels exhibit high-magnitude correlations that recur in a cyclical pattern. In summary, the generated \ac{AN} vector exhibits specific statistical structures, particularly within the \ac{CP} block duration and in the cyclic patterns of the autocorrelation matrix. These features define the input to the wiretap channel; consequently, it is now necessary to investigate how these statistics are transformed as the signal reaches both receivers.
+
+\begin{figure*}[t!]
+    \centering
+    \caption{Heatmap of the correlation matrix of the transmitted AN for the narrow- and broadband PLC channels, considering $N_{\mathrm{cp}} = 512$.}
+    \includegraphics[width=\linewidth]{Figures/Ch05/Statistic/alice_mcorr_512.png}
+    \label{fig:mcor512}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.1cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure*}
+
+%#####################################################################################################################################################################################################################
+\begin{figure}[t!]
+  \centering
+  \caption{Expectation of the received AN by Eve for the narrow- and broadband PLC channels, computed with varying $N_\text{S}$ and evaluated for $N_{\mathrm{cp}} = 256$. Here $\mu_{\text{z},m}^\text{e}$ represents the $m^\mathrm{th}$ element of $\boldsymbol{\mu}_{\text{z}}^\text{e}$.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/Statistic/eve_mean256}
+    \label{fig:5Eve_mean256}
+    \begin{minipage}[h]{16cm}
+        \small
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[b!]
+  \centering
+  \caption{Expectation of the received AN by Eve for the narrow- and broadband PLC channels, computed with varying $N_\text{S}$ and evaluated for $N_{\mathrm{cp}} = 512$. Here $\mu_{\text{z},m}^\text{e}$ represents the $m^\mathrm{th}$ element of $\boldsymbol{\mu}_\text{z}^\text{e}$.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/Statistic/eve_mean512}
+    \label{fig:5Eve_mean512}
+    \begin{minipage}[h]{16cm}
+        \small
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+
+\subsection{\textbf{Receiver Side}}
+
+\begin{figure}[t!]
+  \centering
+  \caption{Expectation of the received AN vector by Bob for the narrow- and broadband PLC channels, computed with varying $N_\text{S}$ and evaluated for $N_{\mathrm{cp}} = 256$. Here $\mu_{\text{z},m}^\text{b}$ represents the $m^\mathrm{th}$ element of $\boldsymbol{\mu}_\text{z}^\text{b}$.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/Statistic/rec_mean256}
+    \label{fig:5Rec_mean256}
+    \begin{minipage}[h]{16cm}
+        \small
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[hbt!]
+  \centering
+  \caption{Expectation of the received AN vector by Bob for the narrow- and broadband PLC channels, computed with varying $N_\text{S}$ and evaluated for $N_{\mathrm{cp}} = 512$. Here $\mu_{\text{z},m}^\text{b}$ represents the $m^\mathrm{th}$ element of $\boldsymbol{\mu}_\text{z}^\text{b}$.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/Statistic/rec_mean512}
+    \label{fig:5Rec_mean512}
+    \begin{minipage}[h]{16cm}
+        \small
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+The analysis now shifts to the received \ac{AN} vector by Eve and Bob. From the eavesdropper's perspective, if the statistical structures observed at the transmitter are preserved at the \ac{PLC} channel output, they may constitute a security vulnerability that could be exploited. In this context, first, Figures~\ref{fig:5Eve_mean256} and~\ref{fig:5Eve_mean512} display the unbiased estimate of the expectation vector observed by Eve, denoted as $\boldsymbol{\mu}_\text{z}^\text{e}$, for sample sizes of $N_\text{S} = 10^{4}$ and $N_\text{S} = 10^{6}$, and \ac{CP} lengths of $L_{\text{cp}} = 256$ and $L_{\text{cp}} = 512$, respectively. Similar to the analysis of the transmitter's side, subfigure (a) depicts the narrowband \ac{PLC} scenarios, while subfigure (b) depicts the broadband \ac{PLC} counterpart. The results reveal that convolution with the wiretap channel alters the statistics of the transmitted \ac{AN} vector but does not eliminate them. Indeed, in all scenarios, the expectation vector continues to exhibit pronounced non-zero values through the \ac{CP} block duration, especially for $N_\text{S} = 10^{4}$. While this effect is concentrated within the \ac{CP} block in narrowband \ac{PLC} scenarios, in broadband \ac{PLC} scenarios it is smeared across a larger portion of the samples. For $N_\text{S} = 10^{6}$, the expectation vector converges towards zero for all investigated scenarios, although a small deviation persists within the \ac{CP} block duration. Therefore, the noticeable structure observed with $N_\text{S} = 10^{4}$ observations could potentially aid an eavesdropper in distinguishing the received \ac{AN} vector from the signal vector.
+
+
+As for Bob, the expectation vector of the observed noise term is denoted by $\boldsymbol{\mu}_\text{z}^\text{b}=\mathbf{H}^{\text{b}}\mathbf{a}_i$. Following the theoretical formulation depicted in Section~\ref{sec:4statistic}, this vector can also be modeled as a zero-mean received \ac{AN} vector. In this context, Figures~\ref{fig:5Rec_mean512} and~\ref{fig:5Rec_mean256} display the unbiased estimate of the expectation of the received \ac{AN} vector at Bob, $\mu_\text{z}^\text{b}[m]$, for $L_{\text{cp}} = 512$ and $L_{\text{cp}} = 256$, respectively. Observe that, in both narrow- and broadband \ac{PLC} channels and regardless of the \ac{CP}  block length, unlike the received \ac{AN} vector observed by Eve, for Bob, the non-zero sample values are confined primarily within the \ac{CP} block duration and are effectively zero thereafter. Consequently, since the \ac{CP} is discarded before demodulation, the received \ac{AN} vector acts as a zero-mean vector.
+
+
+\begin{figure}[b!]
+  \centering
+  \caption{Variance of the transmitted and received AN vectors for the broadband PLC channel, computed over $N_\text{S} = 10^{6}$ and evaluated under different values of $N_{\mathrm{cp}}$. In this figure, ${\sigma}^2 [m]$ denotes the $m^{\mathrm{th}}$ element of the variance vectors associated with $\boldsymbol{\sigma}_\textbf{a}^2$, $\boldsymbol{\sigma}_{\text{e},\textbf{z}}^2$, and $\boldsymbol{\sigma}_{\text{b},\textbf{z}}^2$.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/Statistic/rec_var_bb}
+    \label{fig:5Rec_variance_bb}
+    \begin{minipage}[h]{16cm}
+        \small
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+The presence or absence of residual structure in the expectation vector shows how energy is distributed across the transmitted and received \ac{AN} vectors. In this context, Figures~\ref{fig:5Rec_variance_bb} and~\ref{fig:5Rec_variance_nb} show the variance for the broadband and narrowband \ac{PLC} channels, respectively, computed with $N_\text{S} = 10^{6}$ across different \ac{CP} block durations. In these plots, the variance of the transmitted \ac{AN} ($\boldsymbol{\sigma}_\textbf{a}^2$) is contrasted with the noise variances of the received \ac{AN} vectors observed by Eve ($\boldsymbol{\sigma}_{\text{e},\textbf{z}}^2$) and Bob ($\boldsymbol{\sigma}_{\text{b},\textbf{z}}^2$). Observe that, in all scenarios, after the \ac{AN} vector undergoes the \ac{PLC} channel, the high values of variance are totally concentrated over the \ac{CP} block duration at only the legitimate receiver, which does not occur in the eavesdropper. Consequently, Bob can effectively eliminate the interference associated with the received \ac{AN} vector simply by discarding the \ac{CP}, without the need for additional processing. On the other hand, at Eve, the energy of the received \ac{AN} vector spills over into the data symbol block. This leakage corrupts the data symbols, thereby degrading \ac{SNR}.
+
+
+\begin{figure}[t!]
+  \centering
+  \caption{Variance of the transmitted and received AN vectors for the narrowband PLC channel, computed over $N_\text{S} = 10^{6}$ and evaluated under different values of $N_{\mathrm{cp}}$. In this figure, ${\sigma}^2 [m]$ denotes the $m^{\mathrm{th}}$ element of the variance vectors associated with $\boldsymbol{\sigma}_\textbf{a}^2$, $\boldsymbol{\sigma}_{\text{e},\textbf{z}}^2$, and $\boldsymbol{\sigma}_{\text{b},\textbf{z}}^2$.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/Statistic/rec_var_nb}
+    \label{fig:5Rec_variance_nb}
+    \begin{minipage}[h]{16cm}
+        \small
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+
+\begin{figure}[t!]
+    \centering
+    \caption{Heatmap of the correlation matrix of the received AN vector by Eve for the narrow- and broadband PLC channels, considering $N_{\mathrm{cp}} = 256$.}
+    \includegraphics[width=\linewidth]{Figures/Ch05/Statistic/eve_mcorr_256.png}
+    \label{fig:mcor256_eve}
+    \begin{minipage}[h]{16cm}
+        \small
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+\begin{figure*}[ht!]
+    \centering
+    \caption{Heatmap of the correlation matrix of the received AN vector by Eve for the narrow- and broadband PLC channels, considering $N_{\mathrm{cp}} = 512$.}
+    \includegraphics[width=\linewidth]{Figures/Ch05/Statistic/eve_mcorr_512.png}
+    \label{fig:mcor512_eve}
+    \begin{minipage}[h]{16cm}
+        \small
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure*}
+
+Finally, the autocorrelation matrix of the received \ac{AN} vector observed by Eve is analyzed. In this regard, Figures~\ref{fig:mcor256_eve} and~\ref{fig:mcor512_eve} show the heatmap of the correlation matrix computed over $N_\text{S} = 10^6$ samples, considering different \ac{CP} lengths. For the narrowband \ac{PLC} channel, shown in Figures~\ref{fig:mcor256_eve}(a) and~\ref{fig:mcor512_eve}(a), the correlation structure remains remarkably similar to that of the transmitter \ac{AN} vector. Correlation patterns are preserved extending beyond the \ac{CP} block duration, indicating that the low dispersion of the narrowband \ac{PLC} channel introduces minimal distortion to the temporal dependencies of the received \ac{AN} vector. Conversely, for the broadband \ac{PLC} channel in subfigures (b), the dispersive nature of the medium significantly alters the correlation profile. Notably, these matrices exhibit distinct high-magnitude values that recur in a cyclical pattern. This behavior is particularly evident for the shortest \ac{CP} length ($N_\text{cp} = 256$), where significant correlation permeates even the \ac{CP} block duration. Ultimately, these correlation characteristics may pose a security vulnerability, as their structured and persistent nature could enable Eve to develop advanced signal-processing countermeasures, such as those discussed in~\cite{Duffy} and the references therein, against \ac{AN}-based protection.
+
+
+

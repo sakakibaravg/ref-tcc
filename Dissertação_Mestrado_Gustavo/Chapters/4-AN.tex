@@ -1,0 +1,354 @@
+\chapter{ARTIFICIAL NOISE FOR BASEBAND COMMUNICATION} \label{cap:AN}
+% The broadcast nature of \ac{PLC} systems raises security and privacy concerns, as any \ac{PLC} device connected to the same electric grid could potentially intercept the messages. Traditionally, conventional cryptographic techniques have been adopted to address this issue; however, their reliance on complex key management and computationally demanding algorithms may render them unsuitable for scenarios involving devices with limited processing capabilities. In this context, \ac{PLS} emerges as an alternative strategy, exploiting the communication medium's inherent properties to enhance secrecy through appropriate codes and signal processing. In other words, the \ac{PLS} aims at capitalizing on diversity across time, frequency, or space domains to increase information security~\cite{Pittolo2014}.
+
+As an alternative to traditional upper-layer encryption, \ac{PLS} has emerged as a direction for achieving information-theoretic security. Fundamentally, the core idea of \ac{PLS} is to grant the legitimate receiver a greater capacity than the eavesdropper. To accomplish this, a practical approach is the injection of \ac{AN}. Such artificially made interference must be carefully designed at the transmitter to not degrade the \ac{SNR} of the legitimate receiver, but to effectively reduce the \ac{SNR} of any passive eavesdropper nearby. This is usually performed by exploiting the available degrees of freedom of the legitimate channel in the spatial, frequency, or time domains. Specifically in the latter domain, the designed \ac{AN} is superimposed onto the information signal such that it is canceled exclusively at the intended receiver. To implement this strategy, a simple approach involves generating \ac{AN} into the null space of the legitimate multipath channel by exploiting the degrees of freedom introduced by the \ac{CP}~\cite{Qin2013}. Nevertheless, it is currently unknown whether the \ac{AN} samples are correlated, a condition that could potentially be exploited by an eavesdropper~\cite{Duffy}. Furthermore, the performance of this approach may vary with interference, noise levels, and the adopted modulation technique. In this context, the main contributions of this chapter are summarized as follows:
+\begin{itemize}
+    \item The proposal of a unified wiretap transceiver framework designed to evaluate the effectiveness of the \ac{CP}-based \ac{AN} injection strategy within \ac{PLC} systems when \ac{OCDM}-based techniques are applied. Furthermore, this framework extends to multicarrier and single-carrier waveforms such as HS-OFDM and \ac{SC-CP} techniques, enabling a unified evaluation under consistent assumptions. This approach enables a robust assessment of the \ac{PLS} strategy across different baseband \ac{CP}-based techniques.
+    
+    \item The investigation of the statistical behavior of the \ac{CP}-based \ac{AN}, to assess whether the observed behavior could reveal vulnerabilities to potential eavesdroppers. This characterization is achieved by modeling the \ac{AN} and deriving its first- and second-order statistical moments to identify potential correlations induced by the null-space projection.
+\end{itemize}
+
+This chapter is organized as follows: Section~\ref{sec:4smodel} depicts the system model of the CP-based transmission system in the presence of an eavesdropper; Section~\ref{sec:4design} presents the mathematical formulation and design of the \ac{AN} strategy, establishing the basis for the subsequent investigation, and Section~\ref{sec:4statistic} conducts the statistical analysis, modeling the \ac{AN} and deriving its first- and second-order moments. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{SYSTEM MODEL} \label{sec:4smodel}
+The system model formulation for a baseband communication system operating in the presence of an eavesdropper is detailed in this section. For this purpose, the discrete-time wiretap channel model~\cite{wyner1975} is adopted, as illustrated in Figure~\ref{fig:4model}. According to this model, a legitimate transmitter, namely Alice, sends confidential information to a legitimate receiver, called Bob, while a malicious eavesdropper, referred to as Eve, seeks to intercept and overhear the confidential information. 
+\begin{figure}[t!]
+  \centering
+  \caption{Model of the data communication system between a legitimate transmitter (Alice) and a legitimate receiver (Bob), in the presence of a eavesdropper (Eve).}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch04/s_model}
+    \label{fig:4model}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.5cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+The considered data transmission relies on a \ac{CP}-based structure, where a \ac{CP} is appended to each transmitted block to accommodate \ac{ISI} and facilitate frequency domain equalization. This framework is designed to encompass several baseband modulation techniques, including multicarrier (HS-\ac{OFDM} technique), multi-chirp (HS-\ac{OCDM} and Type-IV \ac{OCDM} techniques), or single-carrier (\ac{SC-CP} technique). In this context, frameworks for transmitter and receiver that cover all these CP-based formats are depicted in Figure~\ref{fig:4tx_rx}. The subsequent subsections provide a comprehensive description of the functional blocks comprising both the transmitter and receiver frameworks.
+
+
+\subsection{\textbf{Transmitter Framework}}
+% The framework for the transmitter (in this case, Alice) is depicted in~\ref{fig:4tx_rx}(a). As is typical for wired communication systems, baseband transmission is required in \ac{PLC}, which implies that the transmitted block symbols must be real-valued. To that end, let \mbox{$\mathbf{\overline{X}}_i \in \mathbb{C}^{(N/2) \times 1}$} be the $i^{\text{th}}$ block of modulated signals in the discrete-frequency domain, represented as $\mathbf{\overline{X}}_i=[\overline{X}_{i,0}\quad\overline{X}_{i,1}\quad\cdots\quad\overline{X}_{i,(N/2)-1}]^\top$, where $(\cdot)^\top$ is the transpose operator. For baseband data communication, the mapping process must be applied to the block $\mathbf{\overline{X}}_i$, transforming it into the $i^{\text{th}}$ mapped block. In other words, the mapping is one of the elements responsible for making the time-domain signals real-valued. This block is expressed in the discrete-frequency domain as 
+The framework for the transmitter (in this case, Alice) is depicted in Figure~\ref{fig:4tx_rx}(a). As is typical of wired communication systems, baseband transmission is required in \ac{PLC} systems, implying that the transmitted symbol blocks must be real-valued. First, let the subscript \mbox{$p \in \{\text{f}, \text{c}, \text{s}\}$} denote the specific domain in which the modulated symbols are defined, representing the discrete-frequency, discrete-Fresnel, and discrete-time domains, respectively. Accordingly, let $\mathbf{\overline{X}}_{i}^{p} \in \mathbb{C}^{(N/2) \times 1}$ be the $i^{\text{th}}$ block of modulated symbols in the $p$-domain. This vector is represented as $\mathbf{\overline{X}}_{i}^{p}=[\overline{X}_{i,0}^p\quad\overline{X}_{i,1}^p\quad\cdots\quad\overline{X}_{i,(N/2)-1}^p]^\top$, where $(\cdot)^\top$ is the transpose operator. For baseband data communication, the mapping process must be applied to the block $\mathbf{\overline{X}}_{i}^{p}$, transforming it into the $i^{\text{th}}$ mapped block. In other words, the mapping is one of the elements responsible for making the time-domain signals real-valued. This block is expressed in the $p$-domain as 
+$\mathbf{X}_{i}^{p}=[X_{i,0}^p\quad X_{i,1}^p\quad\cdots\quad X_{i,N-1}^p]^\top$   
+where $\mathbf{X}_i^p \in \mathbb{C}^{N \times 1}$ for $p=\text{f}$, while $\mathbf{X}_i^p \in \mathbb{R}^{N \times 1}$ for $p \in \{\text{c}, \text{s}\}$.
+
+\begin{figure}[t!]
+  \centering
+  \caption{Frameworks for transmitter and receiver of a CP-based communication system.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch04/tx_rx}
+    \label{fig:4tx_rx}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.5cm}
+        \hspace{0.1cm}Source: Personal collection (inspired by~\cite{Moreira2023}).
+    \end{minipage}
+\end{figure}
+
+In the discrete-frequency domain, \textit{i.e.}, $p=\text{f}$, the mapping imposes Hermitian symmetry such that the $k^{\text{th}}$ element of $\mathbf{X}_{i}^\text{f}$ is determined by
+\begin{equation}
+X_{i,k}^\text{f} =  
+\begin{cases} 
+\Re\{\overline{X}_{i,(N/2)-1}^\text{f}\} ,& k=0 \\
+\overline{X}_{i,k-1}^\text{f} ,&  k = 1,\cdots,(N/2)-1 \\
+\Im\{\overline{X}_{i,(N/2)-1}^\text{f}\} ,&  k=N/2 \\
+(\overline{X}_{i,N-1-k}^\text{f})^* ,&  k = (N/2)+1,\cdots,N-1\\
+\end{cases}.
+\end{equation}
+Conversely, for the discrete-Fresnel ($p=\text{c}$) and discrete-time ($p=\text{s}$) domains, the mapping separates the real and imaginary components of the vector representation of the symbol block\footnote{In case the modulated symbol is generated having only one dimension (e.g., pulse amplitude modulation), the mapping is not necessary.}. Specifically, the $k^{\text{th}}$ element of $\mathbf{X}_{i}^{p}$ is derived as
+\begin{equation} 
+X_{i,k}^p = 
+\begin{cases} 
+\sqrt{2}\;\Re\{\overline{X}_{i,k}^p\} ,& k = 0,\cdots,(N/2)-1 \\ 
+\sqrt{2}\;\Im\{\overline{X}_{i, k - \frac{N}{2}}^p\} ,& k = (N/2)+1,\cdots,N-1 
+\end{cases}\quad,
+\end{equation}
+for $p \in \{\text{c}, \text{s}\}$.
+
+Also, it is assumed that $\mathbb{E}\{\mathbf{X}_{i}^p\} = \mathbf{0}_{N\times 1}$, $\forall i$, and $\mathbb{E}\{\mathbf{X}_{i}^p(\mathbf{X}_{i}^p)^\dag\} = \mathbf{\Lambda}_{\sigma_{\mathbf{x}}^{2}}$, $\forall i$, in which the latter is a diagonal matrix that represents the autocorrelation matrix of the transmitted blocks, so that $\mathrm{Tr}(\mathbf{\Lambda}_{\sigma_{\mathbf{x}}^{2}}) = P_{\mathbf{x}}N$, where $P_{\mathbf{x}}$ is the average total power attributed to the transmitted information block. Here, $\mathbb{E}\{\cdot\}$ denotes the expectation operator, while $(\cdot)^\dagger$ and $\mathrm{Tr}(\cdot)$ denote the Hermitian and trace operators, respectively. Furthermore, $\mathbf{0}_{a\times b}$ is a matrix of size $(a\times b)$ full of zeros. 
+
+In the sequel, the mapped block is first pre-processed by the normalized \ac{DFT} matrix $\mathbf{F} \in \mathbb{C}^{N\times N}$, and then by the matrix $\mathbf{Q}_{p}^\dagger$. The precoding matrix $\mathbf{Q}_{p}$ is unitary, satisfying $\mathbf{Q}_{p}^\dagger\mathbf{Q}_{p} = \mathbf{I}_{N}$. The choice of $\mathbf{Q}_p$ determines the multiplexing techniques employed, \textit{i.e.}, it is dictated by the multiplexing technique associated with the $p$-domain, namely HS-OFDM ($p=\text{f}$), OCDM-based techniques ($p=\text{c}$), or SC-CP ($p=\text{s}$). Hence, the precoding matrix can be expressed in the following forms
+\begin{align}
+\mathbf{Q}_p =
+    \begin{cases}
+        \mathbf{F} ,& p = \text{f}\\
+        \boldsymbol{\Upgamma}_{\alpha} ,& p = \text{c}\\
+        \mathbf{I}_{N} ,& p = \text{s}
+    \end{cases} \quad,
+\end{align}
+% in which $\boldsymbol{\Upgamma}$ is a diagonal matrix whose entries are defined by the chirp sequence $G_{\text{1a}}[k]$.
+in which $\boldsymbol{\Upgamma}_{\alpha}$ is a diagonal matrix whose entries are defined by the chirp sequence with rate $\alpha$. Specifically, $\alpha=1$ yields the Type-IV \ac{OCDM} technique (where $\boldsymbol{\Upgamma}_{1}$ is defined by the sequence $G_1[k]$ or $G_2[k]$), while $\alpha=2$ yields the proposed \ac{HS}-\ac{OCDM} technique (where $\boldsymbol{\Upgamma}_{2}$ is defined by $G_{1\text{a}}[k]$ or $G_{2\text{a}}[k]$), as detailed in Chapter~\ref{cap:HS-OCDM}.
+Note that for the \ac{SC-CP}, at the transmitter $\mathbf{F}^{\dagger} \mathbf{Q}_p^\dagger \mathbf{F}=\mathbf{I}_{N}$. 
+%\corr{As blocks of modulated symbols are transmitted in the baseband, usually  $M$-\ac{PAM} constellations are employed.} \corb{Já está na nota de rodapé.}
+
+In the discrete-time domain, the information block transmitted in the baseband, and therefore containing only real elements, can be represented as
+\begin{align} \label{qe:4td_infoblk}
+\mathbf{x}_{i} &= \mathbf{\Psi}_\mathrm{T} \mathbf{F}^{\dagger} \mathbf{Q}_p^\dagger \mathbf{F}\mathbf{X}_{i}^p.
+\end{align}
+Also, the \ac{CP} insertion matrix, $\mathbf{\Psi}_\mathrm{T}$, is defined as \mbox{$\mathbf{\Psi}_\mathrm{T} = [\mathbf{E}_{N_{\mathrm{cp}}\times N}^\top\mathbf{I}_N]^\top$}, where $N_{\mathrm{cp}}$ indicates the \ac{CP} length and \mbox{$\mathbf{E}_{N_{\mathrm{cp}} \times N}=[\mathbf{0}_{N_{\mathrm{cp}}\times(N-N_{\mathrm{cp}})} \;\mathbf{I}_{N_{\mathrm{cp}}} ]$}. Functionally, the \ac{CP} serves to mitigate \ac{ISI} and facilitates frequency-domain equalization by transforming the linear convolution with the channel into a circular convolution. Additionally, its redundancy can be exploited for symbol timing and frequency synchronization~\cite{Beek1997, Cox1997, Filomeno22}. Finally, the information block $\mathbf{x}_i$ is transmitted by Alice along with the transmitted \ac{AN} block $\mathbf{a}_i \in \mathbb{R}^{(N+N_{\mathrm{cp}})\times 1}$. Regarding the total transmission power, $P_{\mathbf{T}}$, it is such that $P_{\mathbf{T}} = P_{\mathbf{x}} + P_{\mathbf{a}}$, in which $P_{\mathbf{a}}$ is the average total power assigned to the \ac{AN} vector, which will be later described in Section~\ref{sec:4statistic}.
+
+The entire constructed block, \textit{i.e.}, information plus \ac{AN}, is transmitted through distinct communication channels (Alice-Bob and Alice-Eve). It is assumed that all these channels have coherence times greater than the corresponding time interval of a block of modulated symbols so that they can be modeled as \ac{LTI} systems. Through these communication channels, the transmitted block arrives at Bob and Eve, indexed as ``b'' and ``e'', respectively. Assuming that ${\bf h}^l=[\begin{matrix} h^l[0] & h^l[1] & \cdots & h^l[L_l-1]\; 
+\end{matrix}]^\top$, in which  $\{h^l[n]\}_{n=0}^{L_l-1}$ denotes the \ac{CIR} coefficients between Alice and user $l$, with $l\in\{\text{b},\text{e}\}$, where $L_l$ denotes the \ac{CIR} length, the Toeplitz channel matrix \cite{Qin2013} associated with user $l$ can be defined as
+% \begin{equation}
+% 	\mathbf{H}^l =
+% 	\begin{bmatrix}
+% 		h^l[0]   & 0      & 0      & \cdots   & \cdots & 0      & 0      \\ 
+% 		h^l[1]   & h^l[0] & 0      & \ddots   & \ddots & \ddots & 0      \\ 
+% 		\vdots   & \ddots & \ddots & \ddots   & \ddots & \ddots & \vdots \\ 
+% 		h^l[L_l-1] & \ddots & \ddots & \ddots   & \ddots & \ddots & \vdots \\ 
+% 		0        & \ddots & \ddots & \ddots   & \ddots & 0      & 0      \\ 
+% 		\vdots   & \ddots & \ddots & \ddots   & \ddots & h^l[0] & 0      \\ 
+% 		0        & \cdots & 0      & h^l[L_l-1] & \cdots & h^l[1] & h^l[0] \\ 
+% 	\end{bmatrix}.
+% \end{equation}
+\begin{equation}
+    \mathbf{H}^l =
+    \begin{bmatrix}
+        h^l[0]      & 0           & 0           & \cdots & 0      \\
+        \vdots      & h^l[0]      & 0           & \cdots & 0      \\
+        h^l[L_l-2]  & \vdots      &  h^l[0]     & \ddots & \vdots \\
+        h^l[L_l-1]  & h^l[L_l-2]  & \vdots      & \ddots &  0 \\
+        0           & h^l[L_l-1]  & h^l[L_l-2]  & \ddots &  h^l[0]     \\
+        0           & 0           & h^l[L_l-1]  & \ddots &  \vdots \\
+        \vdots      & \ddots      & 0           & \ddots &  h^l[L_l-2] \\
+        0           & \cdots      & 0           & \cdots & h^l[L_l-1]
+    \end{bmatrix}.
+\end{equation}
+For baseband transmission, $\mathbf{H}^l \in \mathbb{R}^{(N + N_{\mathrm{cp}})\times (N + N_{\mathrm{cp}})}$. Note that $\mathbf{C}_\mathbf{H}^l = \mathbf{\Psi_{\mathrm{R}}} \mathbf{H}^l \mathbf{\Psi}_\mathrm{T} \in \mathbb{R}^{N \times N}$ is the circulant matrix whose first column contains the \ac{CIR} coefficients of user $l$ followed by zeros, and $\mathbf{\Lambda}_\mathbf{H}^l = \mathbf{F} \mathbf{C}_\mathbf{H}^l \mathbf{F}^{\dag} \in \mathbb{C}^{N \times N}$ is a diagonal matrix with the frequency response of user $l$'s \ac{CIR} on the main diagonal.
+
+\subsection{\textbf{Receiver Framework}}
+The framework for both receivers, Bob and Eve, is shown in Figure~\ref{fig:4tx_rx}(b). Considering perfect synchronization at the receiver side of a given user $l$, the $i^{\text{th}}$ received block in the discrete-time domain can be expressed as
+\begin{equation}
+	\mathbf{y}_{i}^l = \mathbf{H}^l(\mathbf{x}_i + \mathbf{a}_i) + \mathbf{w}_{i}^l, \qquad  \forall l \in \{\mathrm{b},\mathrm{e}\},
+\end{equation}
+in which \mbox{$\mathbf{w}_{i}^l \in \mathbb{R}^{(N+N_{\mathrm{cp}})\times 1}$} denotes the additive noise vector affecting the $i^{\text{th}}$ symbol block of user $l$. Each receiver then performs the inverse operations of those carried out at Alice’s side. Consequently, the $i^{\text{th}}$ received block in the discrete-frequency domain is given by
+\begin{eqnarray}\label{eq:4receiver_fd}
+	\mathbf{Y}_{i}^l & = & \mathbf{F\Psi}_{\mathrm{R}} \mathbf{y}_{i}^l \nonumber \\
+	& = & \mathbf{F} \mathbf{\Psi}_{\mathrm{R}} \mathbf{H}^l \mathbf{x}_{i} + \mathbf{F} \mathbf{\Psi}_{\mathrm{R}} \mathbf{H}^l \mathbf{a}_{i} +  \mathbf{F} \mathbf{\Psi}_{\mathrm{R}}\mathbf{w}_{i}^l \nonumber \\
+	& = & \mathbf{\Lambda}_\mathbf{H}^l \mathbf{Q}_p^\dagger\mathbf{F}\mathbf{X}_{i}^p + \mathbf{F} \mathbf{\Psi}_{\mathrm{R}} \mathbf{H}^l \mathbf{a}_{i} +  \mathbf{W}_{i}^l,
+\end{eqnarray}
+where $\mathbf{\Psi}_{\mathrm{R}} = [\mathbf{0}_{N\times N_{\mathrm{cp}}}\mathbf{I}_N]$ is the matrix responsible for removing the \ac{CP}, and $\mathbf{W}_{i}^l = \mathbf{F} \mathbf{\Psi}_{\mathrm{R}} \mathbf{w}_{i}^l$ denotes the additive noise block in the discrete-frequency domain.
+The latter satisfies $\mathbb{E}\{\mathbf{W}_{i}^l\} = \mathbf{0}_{N\times 1}$, $\forall i$, and  $\mathbb{E}\{\mathbf{W}_{i}^l(\mathbf{W}_{i}^l)^\dagger\} = \mathbf{\Lambda}_{\sigma_{\mathbf{W}}^{2}}^l$, $\forall i$, where $\mathrm{Tr}(\mathbf{\Lambda}_{\sigma_{\mathbf{W}}^{2}}^l) = P_{\mathbf{W}^l}$, and $P_{\mathbf{W}^l}$ denotes the average noise power observed at user $l$ because it is assumed that the additive noise in user $l$ is a zero-mean white Gaussian random process.
+
+In the sequel, the frequency-domain equalizer $\mathbf{E}$ is applied. Then, the estimated information block, $\hat{\mathbf{X}}_i^p$, is obtained after the application of the precoding matrix $\mathbf{Q}_p$ and the \ac{IDFT} matrix, respectively. Consequently, the estimated symbol block is given by
+\begin{align}
+\hat{\mathbf{X}}_i^p &= \mathbf{F}^\dagger \mathbf{Q}_p \mathbf{E} \mathbf{Y}_{i}^l \nonumber \\
+&= \mathbf{F}^\dagger \mathbf{Q}_p \mathbf{E} \mathbf{\Lambda}_\mathbf{H}^l \mathbf{Q}_p^\dagger\mathbf{F}\mathbf{X}_{i}^p + \mathbf{F}^\dagger \mathbf{Q}_p \mathbf{E} \mathbf{F} \mathbf{\Psi}_{\mathrm{R}} \mathbf{H}^l \mathbf{a}_{i}+  \mathbf{F}^\dagger \mathbf{Q}_p \mathbf{E} \mathbf{W}_{i}^l.
+\end{align}
+Finally, the demapping process is applied, converting the mapped estimated block $\hat{\mathbf{X}}_i^p$ into the unmapped estimated block $\mathbf{\hat{\overline{X}}}_i^p \in \mathbb{C}^{(N/2)\times 1}$. This operation mirrors the domains established at the transmitter, considering $\hat{\mathbf{X}}_i^p \in \mathbb{C}^{N\times 1}$ if $p=\text{f}$ and $\hat{\mathbf{X}}_i^p \in \mathbb{R}^{N\times 1}$ if $p \in \{\text{c}, \text{s}\}$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{ARTIFICIAL NOISE BASED ON THE DEGREES OF FREEDOM OF THE CYCLIC PREFIX} \label{sec:4design}
+Within the transmitter framework proposed in this work, the design of the \ac{AN} plays a relevant role in ensuring that additional security is introduced at the physical layer. In particular, Alice aims to design the \ac{AN} to degrade Eve’s \ac{SNR} while having a negligible impact on Bob’s detection performance. To achieve this, the \ac{AN} vector $\mathbf{a}_i$ must be designed so that its convolution with Bob’s \ac{CIR} (\textit{i.e.}, ${\bf h}^\text{b})$ results in a null vector, which should not be the case for Eve’s \ac{CIR}. A natural first attempt is to construct the \ac{AN} vector so that it lies in the null space of the matrix $\mathbf{H}^{\mathrm{b}}$, \textit{i.e.}, \mbox{$\mathbf{H}^{\mathrm{b}}\mathbf{a}_i = \mathbf{0}_{(N+N{\mathrm{cp}})\times 1}$}. However, since the matrix $\mathbf{H}^{\mathrm{b}}$ is of full rank, its null space is trivial according to the rank–nullity theorem~\cite{banerjee2014}. Consequently, the only feasible solution is $\mathbf{a}_i = \mathbf{0}_{(N+N_{\mathrm{cp}})\times 1}$, which does not degrade Eve’s \ac{SNR} and is therefore ineffective. This limitation also applies to equivalent channel representations that preserve the same rank property, such as the matrices $\mathbf{C}_\mathbf{H}^{\mathrm{b}}$ or $\mathbf{\Lambda}_\mathbf{H}^{\mathrm{b}}$.
+
+To circumvent this limitation, an alternative approach investigated in~\cite{Qin2013} exploits the degrees of freedom introduced by the \ac{CP}, employing the matrix $\mathbf{\Psi}_{\mathrm{R}} \mathbf{H}^{\mathrm{b}} \in \mathbb{R}^{N\times (N+N_{\mathrm{cp}})}$ to project the \ac{AN} vector.  This technique allows the \ac{AN} vector to be given by
+\begin{equation} \label{eq:an}
+ \mathbf{a}_i = \mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbf{d}_i,   
+\end{equation}
+ such that \mbox{$\mathbf{d}_i$ $\in$ $\mathbb{R}^{N_{\mathrm{cp}} \times 1}$} is a vector of independent Gaussian random variables and \mbox{$\mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \in \mathbb{R}^{(N+N_{\mathrm{cp}})\times N_{\mathrm{cp}}}$} is a matrix that defines the right null space of the matrix $\mathbf{\Psi}_{\mathrm{R}}\mathbf{H}^{\mathrm{b}}$, \textit{i.e.},
+\begin{equation}
+	\mathbf{\Psi}_{\mathrm{R}} \mathbf{H}^{\mathrm{b}} \mathbf{V}_{\mathrm{null}}^{\mathrm{b}} = \mathbf{0}_{N\times N_{\mathrm{cp}}}.
+\end{equation}
+
+Hence, to design the \ac{AN} vector $\mathbf{a}_i$, Alice needs to obtain the \ac{CIR} of Bob, which can be accomplished, for instance, via a feedback channel. Then, using this channel information, the matrix $\mathbf{H}^{\mathrm{b}}$ is constructed, and the matrix $\mathbf{V}_{\mathrm{null}}^{\mathrm{b}}$ is computed via \ac{SVD}~\cite{strang2006}. Finally, the vector $\mathbf{d}_i$ can be generated using a discrete random variable generator~\cite{matsumoto}.
+
+According to~\eqref{eq:4receiver_fd}, if the \ac{AN} vector $\mathbf{a}_i$ is correctly designed, it is expected that the discrete frequency-domain representation of the $i^\text{th}$ block received by Bob and Eve will be given, respectively, by
+\begin{equation} \label{Eq_RecSymbol_Bob}
+	\mathbf{Y}_{i}^{\mathrm{b}} = \mathbf{\Lambda}_\mathbf{H}^\text{b} \mathbf{Q}_p^\dagger\mathbf{F}\mathbf{X}_{i}^p + \mathbf{W}_{i}^{\mathrm{b}}
+\end{equation}
+and
+\begin{equation} \label{Eq_RecSymbol_Eve}
+	\mathbf{Y}_{i}^{\text{e}} = \mathbf{\Lambda}_\mathbf{H}^\text{e} \mathbf{Q}_p^\dagger\mathbf{F}\mathbf{X}_{i}^p + \mathbf{F} \mathbf{\Psi}_{\mathrm{R}} \mathbf{H}^{\text{e}} \mathbf{a}_i + \mathbf{W}_{i}^{\text{e}}.
+\end{equation}
+Note that the resulting block received by Eve has an additional noise vector, $\mathbf{F} \mathbf{\Psi}_{\mathrm{R}} \mathbf{H}^{\text{e}} \mathbf{a}_i$, which will impair its \ac{SNR}. 
+
+Nevertheless, since the \ac{AN} vector $\mathbf{a}_i$ is constructed using \eqref{eq:an}, its statistical properties are determined by the structure of the matrix $\mathbf{V}_{\mathrm{null}}^{\mathrm{b}}$. Although the vector $\mathbf{d}_i$ comprises uncorrelated random variables, the transformation applied by the matrix $\mathbf{V}_{\mathrm{null}}^{\mathrm{b}}$ can introduce correlation among the elements of the \ac{AN} vector $\mathbf{a}_i$. This induced correlation may weaken the effectiveness of the \ac{AN}, potentially allowing Eve to exploit its structure to mitigate its disruptive impact. To assess this vulnerability, the following sections analyze the \ac{AN} as a random vector through its first- and second-order statistics.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{ANALYSES OF THE CP-BASED ARTIFICIAL NOISE AS A RANDOM VECTOR} 
+\label{sec:4statistic}
+
+Although the \ac{AN} vector is constructed from a set of uncorrelated random variables, the projection onto the null space of the legitimate channel introduces linear dependencies among its samples. Consequently, the resulting \ac{AN} vector may exhibit specific correlation patterns. Understanding this statistical behavior is crucial, as an eavesdropper could potentially exploit such intrinsic correlation to distinguish the jamming signal and thereby mitigate its disruptive effect. Motivated by these implications, this section describes an investigation of the statistical behavior of the \ac{CP}-based \ac{AN}. The investigation models the \ac{AN} as a vector and derives its first- and second-order statistical moments (specifically, the expectation vector and the autocorrelation matrix). This analysis is conducted first at the transmitter side, to evaluate the inherent structure of the generated noise, and subsequently at the eavesdropper's side, to assess the statistical properties of the effective interference impinging on Eve.
+
+
+% This section characterizes the \ac{CP}-based \ac{AN} both at the transmitter (as generated by Alice) and at the receiver (as observed by Eve). The analysis addresses the transmitted \ac{AN}, highlighting the statistical properties of the random vector projected onto the null space of Bob’s channel.
+% Subsequently, the analysis is extended to Eve’s side, where the \ac{AN} undergoes linear transformations imposed by Eve's channel. For both scenarios, the statistical characterization is based on the first- and second-order moments, i.e., the expectation vector and autocorrelation matrix.
+
+%Versão para Bob e Eve
+% This section characterizes the \ac{CP}-based \ac{AN} both at the transmitter (as generated by Alice) and at the receiver side. The analysis primarily addresses the transmitted \ac{AN}, highlighting the statistical properties of the random vector projected onto the null space of Bob’s channel. Subsequently, the analysis is generalized to the receiver's standpoint, where the \ac{AN} undergoes linear transformations imposed by the specific channel associated with the user $l$ (Bob or Eve). For both scenarios, the statistical characterization is based on the first- and second-order moments, \textit{i.e.}, the expectation vector and autocorrelation matrix.
+%#####################################################################################################################################################################################################################
+\subsection{\textbf{Transmitted Artificial Noise Vector}}
+The \ac{AN} vector $\mathbf{a}_i$ is a random vector projected onto the null space of Bob's \ac{CIR}. And, it is useful to characterize and analyze it statistically using the following parameters:
+%----------------------------------------------------------------------------------------------------
+\begin{itemize}
+    \item Expectation: The expectation of the \ac{AN} vector $\mathbf{a}_i$ is given by
+    \begin{equation} \label{eq:expectation}
+    {\boldsymbol{\mu}_\text{a}} = \mathbb{E} \{\mathbf{a}_i\}.                 
+    \end{equation}
+    Although the \ac{PLC} channel is inherently random and slowly time-varying, its null-space $\mathbf{V}_{\mathrm{null}}^{\mathrm{b}}$ is treated as deterministic. This holds under the assumption that the \ac{AN} vector generation occurs within the coherence time of the \ac{PLC} channel, during which its properties and characteristics remain time-invariant. Therefore, the expectation of the considered \ac{AN} vector can also be expressed as
+    \begin{equation} \label{eq:mean2}
+        \begin{split}
+            {\boldsymbol{\mu}_\text{a}} &= \mathbb{E} \{\mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbf{d}_i\} \\
+            &=\mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbb{E} \{\mathbf{d}_i\}.
+        \end{split}
+    \end{equation}
+    As the vector $\mathbf{d}_i$ is a zero mean random vector, \textit{i.e.}, $\mathbb{E} \{\mathbf{d}_i\} = \mathbf{0}_{N_{\mathrm{cp}} \times 1}$, then one has
+    \begin{equation} \label{eq:mean0}
+            {\boldsymbol{\mu}_\text{a}} = \mathbf{0}_{(N+ N_{\mathrm{cp}}) \times 1}.
+    \end{equation}
+    This result sets the stage for evaluating the autocorrelation matrix.
+    \item Autocorrelation Matrix: The autocorrelation matrix of a random vector is a deterministic matrix that quantifies the temporal dependence between elements of the vector at different lags. For the \ac{AN} vector $\mathbf{a}_i$, it is expressed as
+    \begin{equation} \label{eq:autocorrelation}
+         \mathbf{{R}}_\text{aa} = \mathbb{E} \{\mathbf{a}_{i} \mathbf{a}_{i}^\dagger\},
+    \end{equation}
+    which is a symmetric and positive-definite matrix. Substituting \eqref{eq:an} in \eqref{eq:autocorrelation}, results in 
+    \begin{equation}
+        \begin{split}
+           \mathbf{{R}}_\text{aa}  &= \mathbb{E} \left\{\left(\mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbf{d}_{i}\right) \left( \mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbf{d}_{i}\right)^\dagger\right\} \\
+         &= \mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbb{E}\{ \mathbf{d}_{i}  \mathbf{d}_{i}^\dagger\}{\mathbf{V}_{\mathrm{null}}^{\mathrm{b}\,^\dagger}},
+        \end{split}
+    \end{equation}
+    in which $\mathbb{E} \{ \mathbf{d}_{i}  \mathbf{d}_{i}^\dagger\} = \boldsymbol{\Lambda}_{\sigma^2_\text{d}}$, $\forall i$, is a diagonal matrix that stands for the correlation matrix of the \ac{AN} vector $\mathbf{a}_{i}$, leading to
+     \begin{equation}
+          \mathbf{R}_\text{aa} = \mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \boldsymbol{\Lambda}_{\sigma^2_\text{d}}{\mathbf{V}_{\mathrm{null}}^{\mathrm{b}\,^\dagger}}.
+     \end{equation}
+    
+    The knowledge of \eqref{eq:mean0} states that the autocorrelation and autocovariance matrices are equal. Thus, to obtain the correlation between the elements of  \ac{AN} vector $\mathbf{a}_{i}$, the correlation index is used, which is given by
+    \begin{equation}
+        \rho_\text{aa}[m,n] = \frac{R_\text{aa}[m,n]}{\sqrt{R_\text{aa}[m,m]R_\text{aa}[n,n]}}, \quad ~m,n \in \{0,1,\cdots, N+N_{\mathrm{cp}}-1\},
+    \end{equation}
+    in which ${{R}}_\text{aa}[m,n]$ is the correlation between $m^{\text{th}}$ and $n^{\text{th}}$ elements of the vector $\mathbf{a}_i$. By definition, $-1 \leq \rho_\text{aa}[m,n] \leq 1$.
+    
+    From the main diagonal of the matrix $\mathbf{R}_\text{aa}$, a vector $\boldsymbol{\sigma}_\textbf{a}^2$ that represents the variances of the \ac{AN} vector $\mathbf{a}_i$ can be defined, i.e.,
+    \begin{align}
+        \boldsymbol{\sigma}_\textbf{a}^2 &= [{\sigma_{\text{a},0}^2},{\sigma_{\text{a},1}^2}, \cdots,
+        {\sigma_{\text{a},N+N_{\mathrm{cp}}-1}^2}]^\top,
+    \end{align}
+    in which $\sigma_{\text{a},m}^2=R_{\text{aa}}[m,m]=P_\text{a}$, with $P_\text{a}$ being the average power associated to the $m^{\text{th}}$ element of the vector $\boldsymbol{\sigma}_\textbf{a}^2$. Also, the trace of the matrix $\mathbf{R}_\text{aa}$ yields the average total power assigned to the \ac{AN} vector, $P_{\mathbf{a}}=\mathrm{Tr}(\mathbf{R}_\text{aa}) = P_\text{a}(N + N_{\mathrm{cp}})$.
+\end{itemize}
+
+%#####################################################################################################################################################################################################################
+\subsection{\textbf{Received Artificial Noise Vector}}
+From Eve's standpoint, the received \ac{AN} vector can be written as
+\begin{align}\label{eq:4zi_def}
+\mathbf{z}_i^{\text{e}} &= \mathbf{H}^{\text{e}}\mathbf{a}_i \nonumber \\
+&= \mathbf{H}^{\text{e}}\mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbf{d}_i.
+\end{align}
+As this additional noise vector is also a random vector, let $\bm{z}_i^\text{e}$ denote the $i^{\text{th}}$ sample function of this random vector, corresponding to the \ac{AN} vector observed by Eve during the $i^{\text{th}}$ received symbol block. As the sampling function of the \ac{AN} vector is obtained from a stationary random process, the following statistical parameters are useful to analyze such \ac{AN} vector: 
+
+%----------------------------------------------------------------------------------------------------
+\begin{itemize}
+    \item Expectation: The expectation of the \ac{AN} vector received by Eve is given by
+\begin{equation}\label{eq:Eveexpectation}
+    \boldsymbol{\mu}_{\text{z}}^\text{e} = \mathbb{E}\{\mathbf{z}_i^\text{e}\}.
+\end{equation}
+Assuming that $\mathbf{H}^\text{e}$ also remains invariant within the channel's coherence time, the entire composite matrix $\mathbf{H}^\text{e} \mathbf{V}_{\mathrm{null}}^{\mathrm{b}}$ can be treated as deterministic for this analysis. Consequently, the expectation reduces to
+\begin{align}
+    \boldsymbol{\mu}_{\text{z}}^\text{e} &= \mathbb{E}\{\mathbf{H}^\text{e} \mathbf{V}_{\mathrm{null}}^{\mathrm{b}}\mathbf{d}_i\}\nonumber \\
+    &= \mathbf{H}^\text{e} \mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbb{E}\{\mathbf{d}_i\}.
+\end{align}
+Since $\mathbf{d}_i$ is a zero-mean random vector, it follows that
+\begin{equation}\label{eq:4mean0_z}
+    \boldsymbol{\mu}_{\text{z}}^\text{e} = \mathbf{0}_{(N + N_{\mathrm{cp}})\times 1}.
+\end{equation}
+Hence, the received \ac{AN} vector by Eve is also a zero-mean random vector.
+%----------------------------------------------------------------------------------------------------
+    \item Autocorrelation Matrix: The autocorrelation matrix of the \ac{AN} vector received by Eve is given by
+    \begin{equation}\label{eq:4Rzz}
+        \mathbf{R}_{\mathrm{zz}}^\text{e} = \mathbb{E}\{\mathbf{z}_i^\text{e}(\mathbf{z}_i^\text{e})^{\dagger}\}.
+    \end{equation}
+    By substituting~\eqref{eq:4zi_def} into~\eqref{eq:4Rzz}, one obtains
+    \begin{equation}
+        \begin{split}
+        \mathbf{R}_{\mathrm{zz}}^\text{e}
+        &= \mathbb{E}\left\{(\mathbf{H}^{\text{e}}\mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbf{d}_i)(\mathbf{H}^{\text{e}}\mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbf{d}_i)^{\dagger}\right\}\\[2mm]
+        &= \mathbf{H}^\text{e} \mathbf{V}_{\mathrm{null}}^{\mathrm{b}}
+           \mathbb{E}\{\mathbf{d}_i \mathbf{d}_i^\dagger\}
+           \mathbf{V}_{\mathrm{null}}^{\mathrm{b}\, \dagger}
+           (\mathbf{H}^\text{e})^\dagger\\[2mm]
+        &= \mathbf{H}^\text{e} \mathbf{V}_{\mathrm{null}}^{\mathrm{b}} 
+           \boldsymbol{\Lambda}_{\sigma^2_\text{d}}
+           \mathbf{V}_{\mathrm{null}}^{\mathrm{b}\, \dagger}
+           (\mathbf{H}^\text{e})^\dagger.
+        \end{split}
+    \end{equation}
+    
+    To quantify the correlation between the elements of the \ac{AN} vector at Eve, the correlation index is utilized. This approach is supported by ~\eqref{eq:4mean0_z}, and the index is expressed as
+    \begin{equation}
+        \rho_\text{zz}^\text{e}[m,n] = \frac{R_\text{zz}^\text{e}[m,n]}{\sqrt{R_\text{zz}^\text{e}[m,m]R_\text{zz}^\text{e}[n,n]}}, \quad m,n \in \{0,1,\cdots, (N + N_{\mathrm{cp}})-1\},
+    \end{equation}
+    in which ${{R}}_\text{zz}^\text{e}[m,n]$ is the correlation between $m^{\text{th}}$ and $n^{\text{th}}$ elements of the vector $\mathbf{z}_i^\text{e}$. Note that $-1 \leq \rho_\text{zz}^\text{e}[m,n] \leq 1$.
+    
+    The main diagonal elements of the autocorrelation matrix $\mathbf{R}_\text{zz}^\text{e}$ represent the variances of the \ac{AN} vector $\mathbf{z}_i^\text{e}$. These variances can be collected into a vector given by
+    \begin{align}
+        \boldsymbol{\sigma}_{\text{e},\textbf{z}}^2 &= [\sigma_{\text{e},\text{z},0}^2, \sigma_{\text{e},\text{z},1}^2 \cdots,\sigma_{\text{e},\text{z},N + N_{\mathrm{cp}}-1}^2]^\top,
+    \end{align}
+    in which $\sigma_{\text{e},\text{z},m}^2 = R_{\text{zz}}^\text{e}[m,m]=P_{\text{e},\text{z},m}$, with $P_{\text{e},m}$ being the power associated with the $m^{\text{th}}$ element of the received \ac{AN} vector $\mathbf{z}_i^\text{e}$. Also, the trace of the matrix $\mathbf{R}_\text{zz}$ yields the average total power of the received \ac{AN} vector $\mathbf{z}_i^\text{e}$, \textit{i.e.}, $P_{\mathbf{z}}=\mathrm{Tr}(\mathbf{R}_\text{zz}) = \sum_{m=0}^{N + N_{\mathrm{cp}}-1} P_{\text{e},\text{z},m}$.
+\end{itemize}
+
+The statistical analyses of the artificial noise at the transmitter and receiver sides, presented in Subsections 3.3.1 and 3.3.2, respectively, provide key insights into the underlying random processes. They reveal that projecting uncorrelated noise samples onto the null space of a typical \ac{PLC} channel inherently alters the statistical structure of the \ac{AN} vector. In particular, the first-order moment analysis shows that the resulting artificial noise process remains zero-mean, since the original noise generation process is itself zero-mean and the projection operation is linear. However, the second-order moment analysis demonstrates that the original independence among samples is not preserved in the transmitted vector. Instead, the algebraic constraints imposed by the legitimate channel induce correlation patterns among the \ac{AN} samples. Consequently, the secrecy performance depends not only on power allocation, but fundamentally on how these induced correlations interact with the eavesdropper’s channel. These analytical findings are later numerically corroborated by Chapter~\ref{cap:results}, which illustrate the impact of the artificial noise on the secrecy performance.
+
+
+
+
+% Versão para Bob e Eve
+% \subsection{\textbf{Received Artificial Noise}}
+% From the standpoint of the user $l$, the component related to the \ac{AN} corresponds to the portion of the transmitted \ac{AN} that propagates through the specific channel $\mathbf{H}^l$ and reaches the receiver. This contribution can be written as
+% \begin{align}\label{eq:4zi_def}
+% \mathbf{z}_i^\text{e}^l &= \mathbf{H}^{l}\mathbf{a}_i \nonumber \\
+% &= \mathbf{H}^{l}\mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbf{d}_i.
+% \end{align}
+% This additional noise term observed by the $l^{\text{th}}$ receiver can be modeled as a random vector. In this sense, let $\mathbf{z}_i^\text{e}^l$ denote the $i^{\text{th}}$ sample function of this random vector, corresponding to the \ac{AN} observed by receiver $l$ during the $i^{\text{th}}$ received block. Note that for Bob ($l=\text{b}$), this term is expected to be null due to the design of $\mathbf{V}_{\mathrm{null}}^{\mathrm{b}}$, whereas for Eve ($l=\text{e}$), it acts as interference. The statistical characterization across multiple time instants is enabled by analyzing the set of vectors $\{\mathbf{z}_i^\text{e}^l\}$. 
+
+% %----------------------------------------------------------------------------------------------------
+% \subsubsection{Expectation}
+% The expectation of the \ac{AN} vector perceived by the $l^{\text{th}}$ receiver is given by
+% \begin{equation}\label{eq:Lexpectation}
+%     \boldsymbol{\mu}_{\text{z}}^l = \mathbb{E}\{\mathbf{z}_i^\text{e}^l\}.
+% \end{equation}
+% Assuming that the channel $\mathbf{H}^l$ remains invariant within the coherence time, the composite matrix $\mathbf{H}^l \mathbf{V}_{\mathrm{null}}^{\mathrm{b}}$ can be treated as deterministic for this analysis. Consequently, the expectation reduces to
+% \begin{align}
+%     \boldsymbol{\mu}_{\text{z}}^l &= \mathbb{E}\{\mathbf{H}^l \mathbf{V}_{\mathrm{null}}^{\mathrm{b}}\mathbf{d}_i\}\nonumber \\
+%     &= \mathbf{H}^l \mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbb{E}\{\mathbf{d}_i\}.
+% \end{align}
+% Since $\mathbf{d}_i$ is a zero-mean random vector, it follows that
+% \begin{equation}\label{eq:4mean0_z}
+%     \boldsymbol{\mu}_{\text{z}}^l = \mathbf{0}_{(N + N_{\mathrm{cp}})\times 1}.
+% \end{equation}
+% Hence, the \ac{AN} received by any receiver $l$ is a zero-mean random vector, regardless of the channel realization.
+% %----------------------------------------------------------------------------------------------------
+% \subsubsection{Autocorrelation Matrix}
+% The autocorrelation matrix of the \ac{AN} vector perceived by the $l^{\text{th}}$ receiver is given by
+% \begin{equation}\label{eq:4Rzz}
+%     \mathbf{R}_{\mathrm{zz}}^l = \mathbb{E}\{\mathbf{z}_i^\text{e}^l(\mathbf{z}_i^\text{e}^l)^{\dagger}\}.
+% \end{equation}
+% By substituting~\eqref{eq:4zi_def} into~\eqref{eq:4Rzz}, one obtains
+% \begin{equation}
+%     \begin{split}
+%     \mathbf{R}_{\mathrm{zz}}^l
+%     &= \mathbb{E}\left\{(\mathbf{H}^{l}\mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbf{d}_i)(\mathbf{H}^{l}\mathbf{V}_{\mathrm{null}}^{\mathrm{b}} \mathbf{d}_i)^{\dagger}\right\}\\[2mm]
+%     &= \mathbf{H}^l \mathbf{V}_{\mathrm{null}}^{\mathrm{b}}
+%        \mathbb{E}\{\mathbf{d}_i \mathbf{d}_i^\dagger\}
+%        \mathbf{V}_{\mathrm{null}}^{\mathrm{b}\, \dagger}
+%        (\mathbf{H}^l)^\dagger\\[2mm]
+%     &= \mathbf{H}^l \mathbf{V}_{\mathrm{null}}^{\mathrm{b}} 
+%        \boldsymbol{\Lambda}_{\sigma^2_\text{d}}
+%        \mathbf{V}_{\mathrm{null}}^{\mathrm{b}\, \dagger}
+%        (\mathbf{H}^l)^\dagger.
+%     \end{split}
+% \end{equation}
+
+% To quantify the correlation between the elements of the \ac{AN} vector at receiver $l$, the correlation index is utilized. This approach is supported by~\eqref{eq:4mean0_z}, and the index is expressed as
+% \begin{equation}
+%     \rho_\text{zz}^l[m,n] = \frac{R_\text{zz}^l[m,n]}{\sqrt{R_\text{zz}^l[m,m]R_\text{zz}^l[n,n]}},
+% \end{equation}
+% $\forall~m,n \in \{0,1,\cdots, N + N_{\mathrm{cp}}-1\}$, in which $-1 \leq \rho_\text{zz}^l[m,n] \leq 1$.
+
+% The main diagonal elements of the autocorrelation matrix $\mathbf{R}_\text{zz}^l$ represent the variances of the \ac{AN} vector $\{\mathbf{z}_i^\text{e}^l\}$. These variances can be collected into a vector $\mathbf{v}_{\sigma_\text{z}^2}^l$, defined as
+% \begin{align}
+% \mathbf{v}_{\sigma_\text{z}^2}^l &= [v_{\sigma_\text{z}^2,0}^l,v_{\sigma_\text{z}^2,1}^l, \cdots,v_{\sigma_\text{z}^2,N+N_{\mathrm{cp}}-1}^l]^\top,
+% \end{align}
+% in which $v_{\sigma_\text{z}^2,m}^l = R_{\text{zz}}^l[m,m]$. It is worth noting that for Bob ($l=\text{b}$), if the orthogonality is perfect, $\mathbf{R}_{\mathrm{zz}}^\text{b}$ tends to a null matrix, whereas for Eve ($l=\text{e}$), it represents the interference power profile.

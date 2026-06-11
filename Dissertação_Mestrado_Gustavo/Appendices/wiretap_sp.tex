@@ -1,0 +1,38 @@
+\chapter{Narrowband PLC Wiretap Channel Configuration}
+\label{App_nb_wir}
+For narrowband \ac{PLC} channels, to emulate the scenarios in which the eavesdropper is near the legitimate transmitter, \textit{i.e.}, where Eve is located less than half the distance between Alice and Bob~\cite{Facina2016, Camponogara2021, Camponogara2021_2}, a gain calibration procedure is applied to the wiretap link. Since the channel model~\cite{Zim2002} relies on a frequency-dependent attenuation term given by
+\begin{equation}
+A(f, d) = \e^{-(a_0 + a_1 f^k)d},\label{eq:attenuation}
+\end{equation}
+where $f$ denotes the frequency in Hz, $d$ is a Gaussian random variable representing the link length with a mean of $10^3$ and a standard deviation of $400$, $a_0 = 10^{-3}$, $a_1=2.5\times10^{-9}$, and $k = 1$, according to~\cite[Annex~D]{nbIEEE2013}, the path loss is exponentially related to the distance. Consequently, imposing an average channel gain advantage on Eve's link is mathematically equivalent to reducing the length of the transmission line connecting her to the transmitter (Alice). 
+
+\begin{figure}[ht!]
+  \centering
+  \caption{Theoretical equivalence between signal gain advantage and relative distance derived from the path loss attenuation profile.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/NB_channel/gain_dist}
+    \label{fig:5acgn_dist}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.1cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
+
+Based on this formulation, the correspondence between the imposed gain advantage and the physical distance is depicted in Figure~\ref{fig:5acgn_dist}. This relationship is evaluated at the center frequency of $250$~kHz, considering the mean attenuation parameters. Specifically, the analysis reveals that to satisfy the adopted proximity condition, the required gain advantage lies between $7.06$~dB and $14.11$~dB. Furthermore, to validate the impact of these gain offsets under the random nature of the model, Figure~\ref{fig:5ecdf} shows the \ac{CDF} of the absolute distances of Bob and Eve from Alice considering advantages of $3$, $6$, and $9$~dB. The curves inform that while a $3$~dB advantage results in a moderate displacement relative to the legitimate user (Bob), a $9$~dB advantage significantly shifts the probability distribution toward the transmitter. Therefore, to emulate a setup where the eavesdropper (Eve) is closer to Alice, a $9$~dB gain advantage is adopted for the performance analysis in Sections~\ref{sec:5an} and \ref{sec:5an_stat}.
+
+
+\begin{figure}[t!]
+  \centering
+  \caption{Cumulative distribution function of the distance from the transmitter for Bob and Eve under different gain advantages derived from the path loss attenuation profile.}
+  \setlength{\figureheight}{4cm}
+  \setlength{\figurewidth}{\linewidth}
+  \input{Figures/Ch05/NB_channel/ecdf_dist}
+    \label{fig:5ecdf}
+    \begin{minipage}[h]{16cm}
+        \small
+        \vspace{0.1cm}
+        \hspace{0.1cm}Source: Personal collection.
+    \end{minipage}
+\end{figure}
